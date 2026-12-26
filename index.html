@@ -61,6 +61,8 @@ details.sub,details.les{margin:10px 0 0;padding-left:10px;border-left:2px solid 
 .ex{padding:8px 12px;border-radius:12px;background:#4b5cf022;font-style:italic}
 .item{display:flex;align-items:center;justify-content:space-between;gap:12px}.item>b{font-size:1.6rem;color:var(--dim)}
 .back{border:0;background:none;color:#8ea2ff;font:600 1.05rem ui-rounded,-apple-system,sans-serif;padding:8px 0}.txt{margin:8px 0}.ex{margin:8px 0;font-style:normal}
+nav{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}nav button{border-radius:22px;transition:background .2s,transform .2s}
+nav button.sel{background:#4b5cf055}nav.held{transform:scale(1.03)}nav.held .sel{background:#4b5cf0;transform:scale(1.06)}
 </style></head><body>
 <div id="app"></div>
 <nav><button onclick="home()">🏠 Главная</button><button onclick="stats()">📊 Прогресс</button><button onclick="library()">📚 Библиотека</button></nav>
@@ -349,4 +351,20 @@ function stats(){const h=load(),avg=a=>Math.round(a.reduce((n,r)=>n+r.s,0)/a.len
  const bad=Object.values(latest()).filter(r=>r.s<80).slice(-7);
  view('<h1>Мой прогресс</h1><div class="box"><b>Ответы за 7 дней</b><div class="chart">'+week().map((d,i,w)=>`<span><i style="height:${Math.max(4,90*d.n/Math.max(1,...w.map(x=>x.n)))}px"></i>${d.l}</span>`).join('')+'</div></div><div class="grid">'+badges()+'</div>'+(h.length?`<div class="box">Ответов: <b>${h.length}</b>. Дней занятий: <b>${new Set(h.map(r=>new Date(r.t).toDateString())).size}</b></div>`+rows.map(r=>`<div class="box">${NAMES[r.m]}: <b>${r.a.length?avg(r.a)+'%':'ещё не было'}</b><progress max="100" value="${r.a.length?avg(r.a):0}"></progress></div>`).join('')+(weak?`<button class="btn" onclick="start('${weak.m}')">Тренировать слабое: ${NAMES[weak.m]}</button>`:'')+(bad.length?'<div class="box"><b>Повторить</b>'+bad.map(r=>`<small>${r.id}</small>`).join('')+'</div>':''):'<p>Пройди первую тренировку, и здесь появится анализ.</p>')+'<small>Это твоя самооценка и точность на слух, а не уровень ИКАО.</small>')}
 home();
+// свайп слева направо: назад
+(()=>{if(!document.addEventListener)return;let x,y,at;
+const goBack=()=>{const b=document.querySelector('#app .back')||[...document.querySelectorAll('#app button')].find(e=>e.textContent.startsWith('←'));b?b.click():home()};
+document.addEventListener('touchstart',e=>{x=null;if(e.touches.length>1||e.target.closest('input,audio,nav'))return;x=e.touches[0].clientX;y=e.touches[0].clientY;at=Date.now()},{passive:true});
+document.addEventListener('touchend',e=>{if(x==null)return;const t=e.changedTouches[0],dx=t.clientX-x,dy=Math.abs(t.clientY-y);if(dx>80&&dy<dx*.5&&Date.now()-at<700)goBack()},{passive:true});
+// удержание нижнего меню: веди палец между разделами
+const bar=document.querySelector('nav'),tabs=[...bar.querySelectorAll('button')],open=[home,stats,library];let timer,held=false,cur=0,skip=false;
+const mark=i=>{cur=i;tabs.forEach((t,k)=>t.classList.toggle('sel',k==i))};
+const under=e=>tabs.findIndex(t=>{const r=t.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<r.right});
+const show=i=>{if(i<0||i==cur)return;mark(i);open[i]();if(navigator.vibrate)navigator.vibrate(10)};
+bar.addEventListener('pointerdown',e=>{skip=false;bar.setPointerCapture(e.pointerId);const i=under(e);timer=setTimeout(()=>{held=true;bar.classList.add('held');show(i)},250);bar.start=i});
+bar.addEventListener('pointermove',e=>{if(held)show(under(e))});
+const end=e=>{clearTimeout(timer);if(!held&&e.type=='pointerup'){const i=under(e);if(i>=0){mark(i);open[i]()}}held=false;bar.classList.remove('held')};
+bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+bar.addEventListener('click',e=>{if(e.detail){e.stopPropagation();e.preventDefault()}},true);
+bar.addEventListener('contextmenu',e=>e.preventDefault());mark(0)})();
 </script></body></html>

@@ -228,8 +228,20 @@ as ... as: так же как; too: слишком; enough после прила
 >What are your intentions?|Ваши намерения?
 >Where did the bird hit?|Куда ударила птица?
 >How long can you hold?|Сколько можете ждать?
-## Проверь себя
+## Подробнее
+Схема: вопросительное слово + вспомогательный + подлежащее + глагол. What и which: what из многого, which из известного набора. How far, how long, how soon спрашивают о расстоянии, сроке и «через сколько».
+>Which runway do you prefer?|Какую полосу предпочитаете?
+>How soon can you land?|Как скоро можете сесть?
+>How far are you from the field?|Как далеко вы от аэродрома?
+## Ошибки
+- «Where you are?» → Where are you?
+- «What did happen?» → What happened?
+## Упражнения
 ?How many persons (you have) on board?|do you have
+?Спроси о высоте нижней кромки (how high / the cloud base).|How high is the cloud base?
+?Why you (turn) back? (прошедшее)|Why did you turn back?
+?How long you (fly) today? (до сих пор)|How long have you been flying today?
+?Какая помощь нужна?|What assistance do you require?
 =Вопросы к подлежащему|Грамматика
 Who и what о подлежащем: без do.
 ## Примеры
@@ -244,8 +256,18 @@ Who и what о подлежащем: без do.
 >Could you tell me where the fuel truck is?|Подскажите, где топливозаправщик?
 >Do you know what the wind is?|Знаете, какой ветер?
 >I wonder if the runway is open.|Интересно, открыта ли полоса.
-## Проверь себя
+## Подробнее
+Вежливые начала: Could you tell me, Do you know, Can you confirm, I would like to know. Если нет вопросительного слова, ставь if или whether. Do, does, did исчезают.
+>Can you confirm whether the gear is down?|Подтвердите, выпущено ли шасси.
+>Do you know when the fuel will arrive?|Знаете, когда будет топливо?
+>I would like to know what caused the delay.|Хочу знать причину задержки.
+## Ошибки
+- «Tell me where is it» → Tell me where it is.
+## Упражнения
 ?Tell me where (is the apron / the apron is).|the apron is
+?Could you tell me: When does the airport close?|Could you tell me when the airport closes?
+?Do you know: Is the runway wet?|Do you know if the runway is wet?
+?Can you confirm: Did they call an ambulance?|Can you confirm whether they called an ambulance?
 =Повелительное наклонение|Грамматика
 Глагол без подлежащего; запрет: do not.
 ## Примеры
@@ -300,8 +322,19 @@ because: причина; although + предложение; despite + сущес
 >We diverted because of fog.|Ушли из-за тумана.
 >Although it was windy, we landed.|Хотя было ветрено, сели.
 >Despite the delay, everyone was calm.|Несмотря на задержку, все были спокойны.
-## Проверь себя
+## Подробнее
+because, although, though: дальше подлежащее и глагол. because of, due to, despite, in spite of: дальше существительное или -ing. however начинает новое предложение.
+>We turned back due to a warning light.|Вернулись из-за сигнальной лампы.
+>In spite of losing one radio, we continued safely.|Потеряв одну радиостанцию, мы спокойно продолжили.
+>The field was open. However, the wind was out of limits.|Аэродром работал. Однако ветер был вне ограничений.
+## Ошибки
+- «Despite of» → despite или in spite of.
+- «Although ... but» → оставь только одно.
+## Упражнения
 ?(Although/Despite) the rain, we departed.|Despite
+?(Because / Because of) the engine was rough, we landed.|Because
+?(Due to / Although) strong wind, we delayed.|Due to
+?(Despite / Although) we were tired, we checked everything.|Although
 =To и so that: цель|Грамматика
 to + глагол; so that + предложение.
 ## Примеры
@@ -340,16 +373,39 @@ can: умение и возможность; could: прошлое и вежли
 >I can see the lights.|Вижу огни.
 >Could you repeat?|Повторите, пожалуйста?
 >We will not be able to land.|Мы не сможем сесть.
-## Проверь себя
+## Подробнее
+could: общее умение в прошлом. Один конкретный успех: was able to или managed to. В отрицании couldn't подходит всегда. can в эфире: возможность прямо сейчас; unable: стандартное «не могу».
+>I could fly gliders at sixteen.|В 16 я умел летать на планерах.
+>We were able to land on the second attempt.|Со второй попытки нам удалось сесть.
+>Unable to maintain altitude.|Не могу сохранять высоту.
+## Ошибки
+- «I can to see» → I can see.
+- «We will can» → We will be able to.
+## Упражнения
 ?We were not (able/can) to restart.|able
+?Yesterday we (суметь) restart the engine.|were able to
+?After the failure we (not can) climb.|could not
+?Soon you (смочь) see the lights.|will be able to
 =Must, have to, need not|Грамматика
 must, have to: обязанность; need not: не обязательно; must not: запрещено.
 ## Примеры
 >You must report it.|Вы обязаны доложить.
 >We had to divert.|Пришлось уйти на запасной.
 >You need not hurry.|Спешить не нужно.
-## Проверь себя
+## Подробнее
+must чаще в правилах и личной убеждённости, have to о внешних обстоятельствах. Прошедшее обоих: had to. Будущее: will have to. must have + V3 это не долг, а уверенный вывод о прошлом.
+>Pilots must read back clearances.|Пилоты обязаны повторять разрешения.
+>We will have to divert.|Придётся уйти на запасной.
+>The bird must have hit the wing.|Должно быть, птица ударила в крыло.
+## Ошибки
+- «I must to go» → I must go.
+- «You don't have to smoke here» значит «не обязательно»; запрет: You must not smoke.
+## Упражнения
 ?You (must not / need not) enter without clearance.|must not
+?Yesterday we (must) wait two hours.|had to
+?Обязателен ли повтор? You (must) read it back.|must
+?Спешки нет: you (not have to) rush.|do not have to
+?Вывод: the fuel cap (must / come) off.|must have come
 =Should, had better|Грамматика
 Совет; had better: совет с предупреждением.
 ## Примеры
