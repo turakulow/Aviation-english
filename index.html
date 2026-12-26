@@ -19,11 +19,67 @@ input{width:100%;font:inherit;padding:14px;border-radius:12px;border:1px solid v
 progress{width:100%;accent-color:var(--blue)}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;border:0;background:none;color:var(--text);font:600 1rem -apple-system,sans-serif;padding:18px}
+.flip{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;perspective:1000px;margin:10px 0}
+.in{display:grid;transition:transform .5s;transform-style:preserve-3d}.in>span{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:16px;padding:24px;min-height:260px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.in>span+span{transform:rotateY(180deg);border:2px solid var(--green)}.on .in{transform:rotateY(180deg)}
+a.box{text-decoration:none}summary{font-weight:600}
 </style></head><body>
 <div id="app"></div>
-<nav><button onclick="home()">🏠 Главная</button><button onclick="stats()">📊 Прогресс</button></nav>
+<nav><button onclick="home()">🏠 Главная</button><button onclick="stats()">📊 Прогресс</button><button onclick="library()">📚 Библиотека</button></nav>
 <script>
 const DATA={"vo":[{"en":"engine failure","ru":"отказ двигателя"},{"en":"engine flameout","ru":"самовыключение двигателя"},{"en":"bird strike","ru":"столкновение с птицей"},{"en":"smoke in the cockpit","ru":"дым в кабине"},{"en":"forced landing","ru":"вынужденная посадка"},{"en":"off-field landing","ru":"посадка вне аэродрома"},{"en":"icing","ru":"обледенение"},{"en":"windshear","ru":"сдвиг ветра"},{"en":"thunderstorm","ru":"гроза"},{"en":"crosswind","ru":"боковой ветер"},{"en":"visibility","ru":"видимость"},{"en":"cloud base","ru":"нижняя граница облаков"},{"en":"runway excursion","ru":"выкатывание с полосы"},{"en":"rejected take-off","ru":"прерванный взлёт"},{"en":"go-around","ru":"уход на второй круг"},{"en":"holding pattern","ru":"зона ожидания"},{"en":"alternate aerodrome","ru":"запасной аэродром"},{"en":"fuel remaining","ru":"остаток топлива"},{"en":"landing gear","ru":"шасси"},{"en":"flaps","ru":"закрылки"},{"en":"windshield crack","ru":"трещина лобового стекла"},{"en":"tyre burst","ru":"разрыв пневматика"},{"en":"tow bar","ru":"буксировочное водило"},{"en":"depressurization","ru":"разгерметизация"},{"en":"emergency descent","ru":"экстренное снижение"},{"en":"medical assistance","ru":"медицинская помощь"},{"en":"unruly passenger","ru":"буйный пассажир"},{"en":"priority landing","ru":"внеочередная посадка"},{"en":"readback","ru":"повтор указания пилотом"},{"en":"stuck microphone","ru":"залипшая тангента"}],"li":["Runway two four, line up and wait.","Hold short of runway one six, traffic on short final.","Descend to flight level one two zero, expect holding over the beacon.","Turn left heading two seven zero, vectoring for traffic.","Wind two one zero degrees, one eight knots, gusting two seven.","Go around, I say again, go around, vehicle on the runway.","Caution, windshear reported on final by the preceding aircraft.","Be advised, we saw pieces of rubber on the runway after your departure.","Due to thunderstorms, expect a delay of about four zero minutes.","Say again your intentions and number of persons on board."],"si":[["Could you tell me a little about yourself?","My name is Otabek. I am a general aviation pilot. At the moment I am working towards becoming a captain on the Antonov An-2."],["What do you like most about flying?","What I like most is that every flight is different. You have to plan carefully and still be ready to change your plan."],["What would you do in case of engine failure after take-off?","First, I would keep flying the aircraft and maintain a safe speed. At low height I would land more or less straight ahead. I would declare Mayday if time permitted."],["How does icing affect an aircraft?","Ice increases weight and drag and reduces lift. As a result, the stall speed goes up. I would leave icing conditions as soon as possible."],["A passenger feels seriously ill. What do you do?","I would declare an urgency, ask for a priority landing at the nearest suitable aerodrome and request medical assistance on arrival."],["Why is a readback important?","A readback lets the controller check that the pilot understood the clearance correctly. It helps to prevent runway incursions and level busts."],["Describe a situation when weather changed your plans.","Once the visibility was getting worse on my route. I decided to turn back early, because waiting longer would have reduced my options."],["What are the dangers of bird strikes?","Birds can damage the windshield, the wings or the engine. The risk is highest at low altitude, especially during take-off and landing."]],"ph":[{"ru":"Взлёт разрешён, полоса 24","en":"Runway 24, cleared for take-off"},{"ru":"Снижайтесь до эшелона 120","en":"Descend to flight level 120"},{"ru":"Доложите занятие эшелона 340","en":"Report reaching flight level 340"},{"ru":"Следуйте к точке ожидания","en":"Taxi to holding point"},{"ru":"Включите транспондер, код 4271","en":"Squawk 4271"},{"ru":"Ускорьте снижение до прохождения эшелона 240","en":"Expedite descent until passing flight level 240"},{"ru":"Сообщите вашу высоту","en":"Report altitude"},{"ru":"Разрешение на заход, полоса 16","en":"Cleared approach, runway 16"},{"ru":"Уходите на второй круг","en":"Go around"},{"ru":"Повторите последнее сообщение","en":"Say again"},{"ru":"Принято, выполняю","en":"Wilco"},{"ru":"Понял, ожидаю дальнейших указаний","en":"Roger, standing by"}]};
+(()=>{
+const RW=['06','24','16','34','09','27','12','30'],FL=['80','100','120','150','190','240','310','350'],HD=['030','070','110','150','200','240','290','340'];
+`R|Runway #, line up and wait|Полоса #, исполнительный, ждите
+R|Runway #, cleared for take-off|Полоса #, взлёт разрешён
+R|Runway #, cleared to land|Полоса #, посадку разрешаю
+R|Hold short of runway #|Ждите перед полосой #
+R|Cross runway #, report vacated|Пересекайте полосу #, доложите освобождение
+R|Taxi to holding point runway #|Рулите на предварительный полосы #
+R|Cleared ILS approach runway #|Разрешён заход по ILS, полоса #
+R|Continue approach runway #, traffic vacating|Продолжайте заход на полосу #, борт освобождает
+F|Climb to flight level #|Набирайте эшелон #
+F|Descend to flight level #|Снижайтесь до эшелона #
+F|Maintain flight level #|Сохраняйте эшелон #
+F|Report reaching flight level #|Доложите занятие эшелона #
+F|Report passing flight level #|Доложите пересечение эшелона #
+F|Request flight level #|Прошу эшелон #
+F|Unable flight level # due weather|Не могу занять эшелон # по погоде
+F|Expect flight level # in one zero minutes|Ожидайте эшелон # через 10 минут
+H|Turn left heading #|Отверните влево, курс #
+H|Turn right heading #|Отверните вправо, курс #
+H|Fly heading #|Следуйте курсом #
+H|Continue present heading, expect # later|Сохраняйте курс, позже ожидайте #
+H|Wind # degrees, one five knots|Ветер # градусов, 15 узлов
+H|Request heading # to avoid weather|Прошу курс # для обхода погоды
+H|When ready, turn onto heading #|По готовности возьмите курс #
+H|Stop turn heading #|Прекратите разворот на курсе #
+H|Report established on heading #|Доложите выход на курс #`.split('\n').forEach(l=>{const[t,en,ru]=l.split('|');({R:RW,F:FL,H:HD})[t].forEach(n=>{const e=en.replace('#',n);DATA.ph.push({en:e,ru:ru.replace('#',n)});DATA.li.push(e)})});
+`aileron элерон,elevator руль высоты,rudder руль направления,fuselage фюзеляж,wing крыло,propeller винт,cowling капот двигателя,throttle рычаг газа,mixture качество смеси,carburettor карбюратор,spark plug свеча зажигания,magneto магнето,oil pressure давление масла,oil temperature температура масла,cylinder head головка цилиндра,fuel tank топливный бак,fuel pump топливный насос,fuel leak утечка топлива,fuel starvation прекращение подачи топлива,refuelling заправка,airspeed воздушная скорость,ground speed путевая скорость,stall сваливание,spin штопор,lift подъёмная сила,drag сопротивление,thrust тяга,weight вес,pitch тангаж,roll крен,yaw рыскание,bank angle угол крена,angle of attack угол атаки,glide планирование,sideslip скольжение,trim триммер,slats предкрылки,spoilers интерцепторы,brakes тормоза,nose wheel носовое колесо,tail wheel хвостовое колесо,ski landing gear лыжное шасси,windscreen лобовое стекло,cockpit кабина,seat belt привязной ремень,altimeter высотомер,variometer вариометр,compass компас,transponder ответчик,autopilot автопилот,battery аккумулятор,generator генератор,fuse предохранитель,circuit breaker автомат защиты,electrical failure отказ электросистемы,radio failure отказ связи,headset гарнитура,frequency частота,call sign позывной,clearance разрешение,aerodrome аэродром,airstrip посадочная площадка,apron перрон,taxiway рулёжная дорожка,holding point предварительный старт,threshold порог полосы,touchdown zone зона приземления,displaced threshold смещённый порог,paved runway полоса с твёрдым покрытием,grass runway грунтовая полоса,windsock ветроуказатель,control tower вышка,approach заход на посадку,departure вылет,arrival прибытие,circuit круг полётов,downwind второй этап круга по ветру,base leg третий разворотный участок,final approach посадочная прямая,touch and go конвейер,flare выравнивание,hard landing грубая посадка,bounce козление,overshoot перелёт,undershoot недолёт,ground loop разворот на земле,ditching посадка на воду,evacuation эвакуация,fire extinguisher огнетушитель,first aid kit аптечка,life jacket спасательный жилет,emergency exit аварийный выход,distress бедствие,urgency срочность,search and rescue поиск и спасание,emergency locator transmitter аварийный радиомаяк,squawk код ответчика,heading курс,track линия пути,bearing пеленг,waypoint путевая точка,dead reckoning счисление пути,drift снос,headwind встречный ветер,tailwind попутный ветер,gust порыв ветра,turbulence болтанка,downdraught нисходящий поток,updraught восходящий поток,fog туман,mist дымка,haze мгла,drizzle морось,freezing rain переохлаждённый дождь,hail град,snowfall снегопад,lightning молния,overcast сплошная облачность,scattered clouds рассеянная облачность,ceiling высота облачности,dew point точка росы,air pressure давление воздуха,frost иней,slush слякоть,standing water вода на полосе,braking action эффективность торможения,contaminated runway загрязнённая полоса,obstacle препятствие,power line линия электропередачи,mast мачта,high ground возвышенность,restricted area зона ограничений,airway воздушная трасса,flight plan план полёта,delay задержка,diversion уход на запасной,endurance запас топлива по времени,payload полезная нагрузка,centre of gravity центровка,overload перегруз,cargo груз,preflight inspection предполётный осмотр,checklist контрольная карта,maintenance техническое обслуживание,malfunction неисправность,vibration вибрация,rough running engine тряска двигателя,power loss потеря мощности,overheating перегрев,smell of burning запах гари,hydraulic leak утечка гидрожидкости,flat tyre спущенная шина,jammed controls заклинивание управления,instrument failure отказ приборов,pitot tube приёмник воздушного давления,static port статический приёмник,deicing удаление льда,hypoxia кислородное голодание,fatigue усталость,spatial disorientation потеря ориентировки,airsickness укачивание,heart attack сердечный приступ,unconscious без сознания,injury травма,bleeding кровотечение,ambulance скорая помощь,fire brigade пожарная команда,wildlife on the runway животные на полосе,drone беспилотник,laser illumination ослепление лазером,interception перехват,wake turbulence спутный след,separation эшелонирование,traffic information информация о движении,readability разборчивость связи,intentions намерения,persons on board число людей на борту`.split(',').forEach(s=>{const i=s.search(/ [а-яё]/i);DATA.vo.push({en:s.slice(0,i),ru:s.slice(i+1)})});
+const A='I would ',S=`engine failure after take-off|keep flying, hold a safe speed and land ahead
+engine failure in cruise|set best glide speed, choose a field and try to restart
+engine fire|follow the checklist, shut off the fuel and land immediately
+smoke in the cockpit|isolate the source and land as soon as possible
+electrical failure|switch off unnecessary equipment and land at a suitable aerodrome
+radio failure|squawk 7600 and follow the lost communication procedure
+low fuel|report it early and go to the nearest aerodrome
+a fuel leak|check the fuel quantity and land as soon as practicable
+severe icing|change altitude or turn back at once
+a thunderstorm ahead|turn away early and keep a wide distance
+fog at destination|divert to an alternate aerodrome
+strong crosswind on landing|go around if unstable or choose another runway
+windshear on final|apply full power and go around
+a bird strike|check control and damage, then land for inspection
+a flat tyre|keep directional control and ask for assistance
+a sick passenger|declare urgency and request an ambulance
+an unruly passenger|secure the cabin and request police on arrival
+a blocked runway|go around and wait for instructions
+loss of orientation|climb if safe, call for help and use navigation aids
+oil pressure dropping|reduce power and land before the engine fails`.split('\n');
+S.forEach(l=>{const[e,a]=l.split('|'),ans=A+a+'.';[[`What would you do in case of ${e}?`,ans],[`Report ${e} to ATC.`,`Mayday or Pan-Pan (by severity), station, call sign, ${e}, my intentions, position, level, persons on board.`],[`Explain to your passengers: ${e}.`,`Please stay calm and keep your seat belts fastened. We have ${e}. I will keep you informed.`],[`What are the risks of ${e}?`,`It raises workload and reduces safety margins. To manage it ${ans}`],[`Who do you inform about ${e}, and when?`,`I fly the aircraft first, then inform ATC, then the passengers and the operator.`],[`Which checks come first with ${e}?`,`First aircraft control, then the checklist from the flight manual, then communication.`],[`How can a pilot prevent or prepare for ${e}?`,`Good preflight planning, checks, a clear briefing and regular practice.`],[`ATC asks your intentions: ${e}. Answer.`,`My intention is to ${a}.`],[`Inspector: you had ${e}. What did you do?`,`We had ${e}. My plan was to ${a}. After landing I reported the event.`],[`Ask ATC for help with ${e}.`,`Request priority and assistance due to ${e}.`]].forEach(q=>DATA.si.push(q))});
+DATA.vo=[...new Map(DATA.vo.map(x=>[x.en,x])).values()];
+for(const [k,f] of [["ph",x=>x.en],["si",x=>x[0]],["li",x=>x]])DATA[k]=[...new Map(DATA[k].map(x=>[f(x),x])).values()];
+})();
 const NAMES={ph:'Фразеология',vo:'Словарь',li:'Аудирование',si:'Ситуации'};
 const HINT={ph:'Вспомни фразу по-английски',vo:'Авиационные термины',li:'Слушай и записывай',si:'Отвечай вслух за 60 секунд'};
 const $=id=>document.getElementById(id);
@@ -43,14 +99,14 @@ function next(){
  const x=queue[0],head=`<small>${NAMES[mode]}: ${total-queue.length+1} из ${total}</small>`;
  if(mode=='li'){view(head+'<button class="btn" onclick="speak(queue[0])">🔊 Слушать</button><button class="btn" onclick="speak(queue[0],.65)">🐢 Медленно</button><p id="msg"><small>Нет звука? Выключи беззвучный режим и прибавь громкость.</small></p><input id="in" placeholder="Что услышал?" autocapitalize="off" autocorrect="off"><div id="out"><button class="btn g" onclick="check()">Проверить</button></div>')}
  else if(mode=='si'){view(head+`<div class="box big">${x[0]}</div><button class="btn" onclick="speak(queue[0][0])">🔊 Слушать вопрос</button><p id="msg"></p><button class="btn" onclick="count()">⏱ <span id="time">60 секунд</span></button><div id="out"><button class="btn" onclick="sample()">Показать образец</button></div>`)}
- else view(head+`<div class="box big">${x.ru}</div><div id="out"><button class="btn" onclick="reveal()">Показать ответ</button></div>`)}
+ else view(head+`<button class="flip" onclick="flip(this)"><span class="in"><span>${x.ru}</span><span>${x.en}</span></span></button><small>Нажми на карточку, чтобы перевернуть</small><p id="msg"></p><div id="out"></div>`)}
 const rate='<div class="row"><button class="btn r" onclick="mark(0)">Не смог</button><button class="btn" onclick="mark(50)">С трудом</button><button class="btn g" onclick="mark(100)">Уверенно</button></div>';
-function reveal(){$('out').innerHTML=`<div class="box big">${queue[0].en}</div><button class="btn" onclick="speak(queue[0].en)">🔊 Слушать</button><p id="msg"></p>`+rate}
+function flip(c){c.classList.toggle('on');if(!$('out').innerHTML)$('out').innerHTML='<button class="btn" onclick="speak(queue[0].en)">🔊 Слушать</button>'+rate}
 function sample(){$('out').innerHTML=`<div class="box">${queue[0][1]}</div><button class="btn" onclick="speak(queue[0][1])">🔊 Слушать образец</button>`+rate}
 function mark(s){const x=queue.shift();record(key(mode,x),s);next()}
 function count(){clearInterval(timer);let n=60;timer=setInterval(()=>{$('time').textContent=--n?n+' с':'Время!';if(!n)clearInterval(timer)},1000)}
 function words(t){const d='zero one two three four five six seven eight nine'.split(' ');
- return t.toLowerCase().replace(/[a-z]+/g,w=>d.includes(w)?d.indexOf(w):w).replace(/(\d)[\s-]+(?=\d)/g,'$1').match(/[a-z0-9]+/g)||[]}
+ return t.toLowerCase().replace(/niner/g,'nine').replace(/[a-z]+/g,w=>d.includes(w)?d.indexOf(w):w).replace(/(\d)[\s-]+(?=\d)/g,'$1').match(/[a-z0-9]+/g)||[]}
 function check(){const need=words(queue[0]),got=words($('in').value);
  const s=Math.round(100*need.filter(w=>{const i=got.indexOf(w);if(i<0)return false;got.splice(i,1);return true}).length/need.length);
  record(queue[0],s);$('out').innerHTML=`<div class="box"><b>Совпадение ${s}%</b><br>${queue[0]}</div><button class="btn" onclick="queue.shift();next()">Дальше</button>`}
@@ -58,12 +114,14 @@ function speak(text,speed=.9){const s=window.speechSynthesis,msg=$('msg');
  const fail=()=>{if(msg)msg.textContent='Звук не запустился. Открой страницу в Safari, не в окне внутри другого приложения.'};
  if(!s)return fail();
  if(s.speaking||s.pending)s.cancel();
- const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=speed;
+ const u=new SpeechSynthesisUtterance(text.replace(/\d/g,d=>' '+'zero one two three four five six seven eight niner'.split(' ')[d]+' '));u.lang='en-US';u.rate=speed;
  const v=s.getVoices().find(v=>v.lang=='en-US'&&v.localService)||s.getVoices().find(v=>v.lang.startsWith('en'));
  if(v)u.voice=v;
  let ok=false;u.onstart=()=>ok=true;u.onerror=fail;
  window.current=u;s.resume();s.speak(u);
  setTimeout(()=>{if(!ok&&!s.speaking)fail()},2500)}
+function library(){const d=(t,b)=>`<details class="box"><summary>${t}</summary><p>${b}</p></details>`,a=(t,u,n)=>`<a class="box" href="${u}" target="_blank" rel="noopener"><b>${t}</b><small>${n}</small></a>`;
+view('<h1>📚 Библиотека</h1>'+d('Алфавит ИКАО','Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett, Kilo, Lima, Mike, November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu')+d('Числа по радио','0 zero, 1 wun, 2 too, 3 tree, 4 fower, 5 fife, 6 six, 7 seven, 8 ait, 9 niner. Точка: decimal.')+d('Бедствие и срочность','Mayday ×3: бедствие. Pan-Pan ×3: срочность. Коды: 7700 авария, 7600 нет связи, 7500 незаконное вмешательство.')+d('Как строить ответ на интервью','1. Прямой ответ. 2. Причина: because… 3. Пример: For example… 4. Вывод: That is why…')+d('Если не понял','Say again. Speak slower. Confirm runway two four? I say again…')+a('200FT: задания SELCAL','https://200ft.org/english/selcal/','Маршруты с аудио и вопросы')+a('200FT: учебная литература','https://200ft.org/library/english/','Книги по авиационному английскому')+a('CAP 413','https://www.caa.co.uk/cap413','Британское руководство по радиообмену')+a('SKYbrary','https://skybrary.aero','Статьи о безопасности полётов')+a('LiveATC','https://www.liveatc.net','Живой радиообмен на слух'))}
 function stats(){const h=load(),avg=a=>Math.round(a.reduce((n,r)=>n+r.s,0)/a.length);
  const rows=Object.keys(NAMES).map(m=>({m,a:h.filter(r=>r.m==m).slice(-30)}));
  const weak=rows.filter(r=>r.a.length).sort((a,b)=>avg(a.a)-avg(b.a))[0];
