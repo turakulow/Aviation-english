@@ -184,8 +184,104 @@ function speak(text,speed=.9){const s=window.speechSynthesis,msg=$('msg');
  let ok=false;u.onstart=()=>ok=true;u.onerror=fail;
  window.current=u;s.resume();s.speak(u);
  setTimeout(()=>{if(!ok&&!s.speaking)fail()},2500)}
-function library(){const d=(t,b)=>`<details class="box"><summary>${t}</summary><p>${b}</p></details>`,a=(t,u,n)=>`<a class="box" href="${u}" target="_blank" rel="noopener"><b>${t}</b><small>${n}</small></a>`;
-view('<h1>📚 Библиотека</h1>'+d('Алфавит ИКАО','Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett, Kilo, Lima, Mike, November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu')+d('Числа по радио','0 zero, 1 wun, 2 too, 3 tree, 4 fower, 5 fife, 6 six, 7 seven, 8 ait, 9 niner. Точка: decimal.')+d('Бедствие и срочность','Mayday ×3: бедствие. Pan-Pan ×3: срочность. Коды: 7700 авария, 7600 нет связи, 7500 незаконное вмешательство.')+d('Как строить ответ на интервью','1. Прямой ответ. 2. Причина: because… 3. Пример: For example… 4. Вывод: That is why…')+d('Если не понял','Say again. Speak slower. Confirm runway two four? I say again…')+a('200FT: задания SELCAL','https://200ft.org/english/selcal/','Маршруты с аудио и вопросы')+a('200FT: учебная литература','https://200ft.org/library/english/','Книги по авиационному английскому')+a('CAP 413','https://www.caa.co.uk/cap413','Британское руководство по радиообмену')+a('SKYbrary','https://skybrary.aero','Статьи о безопасности полётов')+a('LiveATC','https://www.liveatc.net','Живой радиообмен на слух'))}
+const LIB=`@Алгоритмы
+#Любая нештатная ситуация
+1. Aviate: управляй самолётом.
+2. Navigate: куда летишь, высота, препятствия.
+3. Communicate: Mayday или Pan-Pan.
+4. Checklist и решение: вернуться, уйти на запасной, садиться.
+5. Пассажиры, службы, доклад после посадки.
+#Сообщение о бедствии и срочности
+Mayday ×3 (или Pan-Pan ×3), кому, позывной, что случилось, намерения, место, высота, курс, люди на борту.
+Mayday, Mayday, Mayday, Tower, UK123, engine failure, returning to the field, five miles north, two thousand feet, four persons on board.
+#Если не понял диспетчера
+1. Say again.
+2. Speak slower.
+3. Confirm: повтори, что услышал, вопросом.
+4. Не угадывай разрешение.
+#Что повторять (readback)
+Разрешения, полоса, давление, код ответчика, эшелон, курс, скорость, частота. Заканчивай позывным.
+#Не знаешь слово
+Опиши: It is a thing we use to... It is similar to... What I mean is...
+@Структуры ответов
+#Интервью
+Ответ, причина, пример, вывод.
+I prefer... because... For example... That is why...
+#Нештатная ситуация
+My first priority would be... Then I would... If that did not work, I would... Finally...
+#Рассказ о событии
+Где и когда, что делали, что случилось, что предприняли, чем кончилось, что вынес.
+#Мнение и спорный вопрос
+In my view... On the one hand... On the other hand... On balance...
+#Описание картинки
+In the picture I can see... In the foreground... It looks as if... This may have happened because... The crew will probably...
+@Грамматика
+#Времена
+Present Simple: факты. Ice increases drag.
+Present Continuous: сейчас. We are descending.
+Present Perfect: результат. We have lost an engine.
+Past Simple: законченное. We landed at noon.
+Past Continuous: фон. We were climbing when it happened.
+Past Perfect: раньше прошлого. The fire had gone out before we landed.
+Will и going to: решение и план. We are going to divert.
+#Условные предложения
+If + Present, will: реально.
+If + Past, would: воображаемо.
+If + Past Perfect, would have: о прошлом.
+#Модальные
+must: обязанность. should: совет. may, might: возможность. could: вежливая просьба. should have + V3: надо было.
+#Пассив
+be + V3: The runway was closed. The passenger is being treated.
+@Беглость и связки
+#Связки
+Порядок: first, then, after that, finally.
+Причина: because, due to, since.
+Следствие: so, therefore, as a result.
+Контраст: however, although, despite.
+#Выиграть время
+That is a good question. Let me think. Well, it depends on...
+#Переспросить экзаменатора
+Could you repeat the question, please? Do you mean...?
+@Словарь по темам
+#Двигатель и системы
+flameout, rough running, oil pressure, fuel leak, hydraulic failure, electrical fault
+#Погода
+gusting, windshear, icing, visibility, cloud base, thunderstorm, hail, braking action
+#Медицина и люди
+unconscious, chest pain, bleeding, broken arm, first aid, unruly passenger
+#Аэродром
+apron, taxiway, holding point, threshold, windsock, fire brigade, tow truck
+@Радио и погода
+#Алфавит
+Alfa Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliett Kilo Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey X-ray Yankee Zulu
+#Числа
+wun, too, tree, fower, fife, six, seven, ait, niner. Точка: decimal. Коды: 7700 авария, 7600 нет связи, 7500 захват.
+#Ключевые слова
+affirm: да. negative: нет. roger: принял. wilco: выполню. unable: не могу. standby: ждите. correction: исправляю. disregard: не учитывать.
+#METAR
+24012G22KT: ветер 240°, 12 узлов, порывы 22. 4000 -RA: видимость 4000 м, слабый дождь. BKN015: значительная облачность 1500 футов. Q1008: давление. 12/10: температура и точка росы.
+@Экзамен ИКАО
+#Шесть критериев
+Произношение, грамматика, словарь, беглость, понимание, взаимодействие. Итог равен самому низкому.
+#Чем 5 отличается от 4
+Свободнее и точнее на знакомые темы, может перефразировать, сложные конструкции пробует осознанно, уверенно отвечает на неожиданное.
+#Сроки переоценки
+ИКАО рекомендует: 4-й уровень не реже раза в 3 года, 5-й раз в 6 лет. Уточни местные правила.
+#В день экзамена
+Отвечай полными предложениями, исправляй себя спокойно, не молчи, переспрашивай.
+@План занятий
+#30 минут в день
+5 слова, 10 аудио, 10 ситуации вслух с записью, 5 грамматика.
+#Раз в неделю
+Режим экзамена и разговор с живым собеседником.`;
+const LINKS=[['200FT: SELCAL','https://200ft.org/english/selcal/'],['200FT: литература','https://200ft.org/library/english/'],['CAP 413: радиообмен','https://www.caa.co.uk/cap413'],['SKYbrary: безопасность','https://skybrary.aero'],['LiveATC: живой эфир','https://www.liveatc.net']];
+function library(){view('<h1>📚 Библиотека</h1><input placeholder="Поиск: mayday, погода, past..." oninput="find(this.value)"><div id="lib"></div>');find('')}
+function find(q){q=q.trim().toLowerCase();
+ let h=LIB.split(/^@/m).slice(1).map(sec=>{const[name,...topics]=sec.split(/^#/m);
+  const found=topics.filter(t=>(name+t).toLowerCase().includes(q));
+  return found.length?`<h3 style="margin-top:18px">${name.trim()}</h3>`+found.map(t=>{const[title,...body]=t.trim().split('\n');return `<details class="box"${q?' open':''}><summary>${title}</summary>${body.map(l=>`<p>${l}</p>`).join('')}</details>`}).join(''):''}).join('');
+ if(!q)h+='<h3 style="margin-top:18px">Ссылки</h3>'+LINKS.map(([t,u])=>`<a class="box" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('');
+ $('lib').innerHTML=h||'<p>Ничего не найдено.</p>'}
 function stats(){const h=load(),avg=a=>Math.round(a.reduce((n,r)=>n+r.s,0)/a.length);
  const rows=Object.keys(NAMES).map(m=>({m,a:h.filter(r=>r.m==m).slice(-30)}));
  const weak=rows.filter(r=>r.a.length).sort((a,b)=>avg(a.a)-avg(b.a))[0];
