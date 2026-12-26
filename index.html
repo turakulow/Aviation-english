@@ -63,6 +63,7 @@ details.sub,details.les{margin:10px 0 0;padding-left:10px;border-left:2px solid 
 .back{border:0;background:none;color:#8ea2ff;font:600 1.05rem ui-rounded,-apple-system,sans-serif;padding:8px 0}.txt{margin:8px 0}.ex{margin:8px 0;font-style:normal}
 nav{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}nav button{border-radius:22px;transition:background .2s,transform .2s}
 nav button.sel{background:#4b5cf055}nav.held{transform:scale(1.03)}nav.held .sel{background:#4b5cf0;transform:scale(1.06)}
+.hero{overflow:visible}.buddy{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
 </style></head><body>
 <div id="app"></div>
 <nav><button onclick="home()">🏠 Главная</button><button onclick="stats()">📊 Прогресс</button><button onclick="openLib()">📚 Библиотека</button></nav>
@@ -203,7 +204,51 @@ function week(){const h=load();return [6,5,4,3,2,1,0].map(i=>{const d=new Date()
 function streak(){const days=new Set(load().map(r=>day(r.t))),d=new Date();if(!days.has(day(d)))d.setDate(d.getDate()-1);let n=0;while(days.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
 function badges(){const h=load(),good=h.filter(r=>r.s>=80).length;
  return [['🛫','Первый вылет',h.length>0],['🔥','3 дня подряд',streak()>=3],['💯','100 точных ответов',good>=100],['🏅','500 ответов',h.length>=500]].map(([i,t,on])=>`<div class="box" style="opacity:${on?1:.4}"><span class="ico">${i}</span><b>${t}</b><small>${on?'Получено':'Ещё впереди'}</small></div>`).join('')}
-function home(){const today=week()[6].n;view(`<h1>Aviation English</h1><div class="hero"><div class="pic" aria-hidden="true"><span class="prop"><i></i></span></div><div class="info"><p><b>Говори уверенно в эфире</b>🔥 Дней подряд: ${streak()}<br>Сегодня ответов: ${today}</p></div><button class="btn g" onclick="exam()">Режим экзамена</button></div><h3>Тренировки</h3><div class="grid">`+Object.keys(NAMES).map(m=>`<button class="box" onclick="start('${m}')"><span class="ico">${ICON[m]}</span><b>${NAMES[m]}</b><progress max="${DATA[m].length}" value="${done(m)}"></progress><small>${done(m)} из ${DATA[m].length}</small></button>`).join('')+'</div>')}
+function home(){const today=week()[6].n;view(`<h1>Aviation English</h1><div class="hero"><div class="pic" aria-hidden="true"><span class="prop"><i></i></span></div><div class="info"><p><b>Говори уверенно в эфире</b>🔥 Дней подряд: ${streak()}<br>Сегодня ответов: ${today}</p></div><button class="btn g" onclick="exam()">Режим экзамена</button></div><h3>Тренировки</h3><div class="grid">`+Object.keys(NAMES).map(m=>`<button class="box" onclick="start('${m}')"><span class="ico">${ICON[m]}</span><b>${NAMES[m]}</b><progress max="${DATA[m].length}" value="${done(m)}"></progress><small>${done(m)} из ${DATA[m].length}</small></button>`).join('')+'</div>');buddy()}
+// ===== Человечек =====
+let buddyT=null;
+function buddy(){const hero=document.querySelector&&document.querySelector('.hero');if(!hero||!hero.insertAdjacentHTML||!window.requestAnimationFrame)return;
+ if(buddyT===null)buddyT=performance.now();
+ hero.insertAdjacentHTML('beforeend',`<svg class="buddy" aria-hidden="true"><defs><radialGradient id="bh" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff3d6"/><stop offset=".55" stop-color="#f3b765"/><stop offset="1" stop-color="#9a5b22"/></radialGradient><clipPath id="bc"><rect x="-500" y="-500" width="1500" height="502"/></clipPath></defs><ellipse fill="#0007"/><g></g></svg>`);
+ const svg=hero.querySelector('.buddy'),g=svg.querySelector('g'),sh=svg.querySelector('ellipse');
+ // точки: голова, шея, таз, локоть и кисть Л, локоть и кисть П, колено и стопа Л, колено и стопа П
+ const P=s=>s.split(' ').map(p=>p.split(',').map(Number));
+ const hang=P('0,14 0,22 0,37 -13,13 -10,0 13,13 10,0 -5,47 -6,57 5,47 6,57'),
+ pull=P('0,-15 0,-6 0,11 -17,-7 -10,0 17,-7 10,0 -6,23 -8,34 6,23 8,34'),
+ stand=P('0,-46 0,-35 0,-19 -9,-29 -12,-19 9,-29 12,-19 -5,-10 -7,0 5,-10 7,0'),
+ crouch=P('0,-31 0,-22 0,-11 -12,-18 -16,-9 12,-18 16,-9 -11,-10 -7,0 11,-10 7,0'),
+ tuck=P('0,-36 0,-29 0,-17 -10,-24 -6,-19 10,-24 6,-19 -9,-27 -5,-13 9,-27 5,-13'),
+ sit=P('0,-27 0,-17 0,-2 -12,-10 -17,-1 12,-10 17,-1 -11,0 -10,18 11,0 10,18'),
+ fly=P('0,-44 0,-33 0,-19 -11,-41 -17,-52 11,-41 17,-52 -8,-13 -12,-4 8,-13 12,-4'),
+ wave=P('0,-46 0,-35 0,-19 -9,-29 -12,-19 12,-37 15,-51 -5,-10 -7,0 5,-10 7,0');
+ const mix=(a,b,u)=>a.map((p,i)=>[p[0]+(b[i][0]-p[0])*u,p[1]+(b[i][1]-p[1])*u]),ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+ const line=(pts,w,c)=>`<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const limb=(pts,w)=>line(pts,w+2,'#5a3312')+line(pts,w,'#d98f3e')+line(pts.map(p=>[p[0]-1,p[1]-1]),w*.35,'#ffd9a0');
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function frame(){if(!svg.isConnected)return;const t=still?99:(performance.now()-buddyT)/1000,W=hero.clientWidth,
+  edge=[W*.72,0],roof=[W*.77,W*.625*.49];let p=stand,a=edge,rot=0,hidden=false,shadow=1,seg=(x,y)=>ease((t-x)/(y-x));
+  if(t<1){svg.style.opacity=0}else{svg.style.opacity=1;
+  if(t<2.2){p=hang.map(q=>[q[0],q[1]]);const u=seg(1,1.5);p[4]=[-10,6-6*u];p[6]=[10,6-6*u];hidden=true;shadow=0}
+  else if(t<3.6){p=mix(hang,pull,seg(2.2,3.4));hidden=true;shadow=0}
+  else if(t<4.4){const u=seg(3.6,4.4);p=u<.5?mix(pull,crouch,u*2):mix(crouch,stand,u*2-1)}
+  else if(t<4.8)p=mix(stand,crouch,seg(4.4,4.8));
+  else if(t<5.7){const u=(t-4.8)/.9;p=u<.25?mix(crouch,tuck,u*4):u>.75?mix(tuck,crouch,(u-.75)*4):tuck;a=[edge[0],edge[1]-42*4*u*(1-u)];rot=360*ease(u);shadow=1-3*u*(1-u)}
+  else if(t<6.3)p=mix(crouch,stand,seg(5.7,6.3));
+  else if(t<7.1)p=mix(stand,sit,seg(6.3,7.1));
+  else if(t<9.6){p=sit.map(q=>[q[0],q[1]]);const s=Math.sin((t-7.1)*5);p[8][0]+=s*5;p[10][0]-=s*5;p[0][0]+=Math.sin(t*2)*1.5}
+  else if(t<10.3)p=mix(sit,crouch,seg(9.6,10.3));
+  else if(t<11.3){const u=t-10.3;p=u<.2?mix(crouch,fly,u*5):u>.75?mix(fly,crouch,(u-.75)*4):fly;a=[edge[0]+(roof[0]-edge[0])*u,edge[1]+(roof[1]-edge[1])*u-55*4*u*(1-u)];shadow=u>.8?(u-.8)*5:0}
+  else{a=roof;if(t<12)p=mix(crouch,stand,seg(11.3,12));else if(t<15){p=mix(stand,wave,seg(12,12.5)-seg(14.5,15));p=p.map(q=>[q[0],q[1]]);if(t>12.5&&t<14.5)p[6][0]+=Math.sin(t*11)*5}
+   else{const b=Math.sin(t*2);p=stand.map((q,i)=>[q[0],q[1]+(i<7?b:0)])}}
+  }
+  const[h,n,hip,el,hl,er,hr,kl,fl,kr,fr]=p;
+  g.setAttribute('transform',`translate(${a})`);g.setAttribute('clip-path',hidden?'url(#bc)':'');
+  g.innerHTML=`<g transform="rotate(${rot} 0 -23)">`+limb([hip,kl,fl],4.5)+limb([hip,kr,fr],4.5)+limb([n,hip],6)+limb([n,el,hl],3.6)+limb([n,er,hr],3.6)+
+   `<circle cx="${h[0]}" cy="${h[1]}" r="9.5" fill="url(#bh)" stroke="#5a3312"/>`+[-3.4,3.4].map(x=>`<ellipse cx="${h[0]+x}" cy="${h[1]-1.5}" rx="2.3" ry="${t%3.3<.12?.4:2.9}" fill="#fff"/><circle cx="${h[0]+x+.4}" cy="${h[1]-1}" r="1.2" fill="#1a1208"/>`).join('')+
+   `<path d="M${h[0]-3.5} ${h[1]+3.5}q3.5 3 7 0" fill="none" stroke="#5a2a10" stroke-width="1.3" stroke-linecap="round"/></g>`;
+  sh.setAttribute('cx',a[0]);sh.setAttribute('cy',a[1]+1);sh.setAttribute('rx',13*shadow);sh.setAttribute('ry',2.6*shadow);
+  requestAnimationFrame(frame)}
+ frame()}
 function flash(s){if(!document.createElement)return;const e=document.createElement('div');e.className='toast';e.textContent=s>=80?'✨':s>=50?'👍':'💪';document.body.appendChild(e);setTimeout(()=>e.remove(),800)}
 function start(m){mode=m;const l=latest();
  queue=DATA[m].map(x=>[l[m+key(m,x)]?.s??50,Math.random(),x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,10).map(a=>a[2]);
