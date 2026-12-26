@@ -204,51 +204,65 @@ function week(){const h=load();return [6,5,4,3,2,1,0].map(i=>{const d=new Date()
 function streak(){const days=new Set(load().map(r=>day(r.t))),d=new Date();if(!days.has(day(d)))d.setDate(d.getDate()-1);let n=0;while(days.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
 function badges(){const h=load(),good=h.filter(r=>r.s>=80).length;
  return [['🛫','Первый вылет',h.length>0],['🔥','3 дня подряд',streak()>=3],['💯','100 точных ответов',good>=100],['🏅','500 ответов',h.length>=500]].map(([i,t,on])=>`<div class="box" style="opacity:${on?1:.4}"><span class="ico">${i}</span><b>${t}</b><small>${on?'Получено':'Ещё впереди'}</small></div>`).join('')}
-function home(){const today=week()[6].n;view(`<h1>Aviation English</h1><div class="hero"><div class="pic" aria-hidden="true"><span class="prop"><i></i></span></div><div class="info"><p><b>Говори уверенно в эфире</b>🔥 Дней подряд: ${streak()}<br>Сегодня ответов: ${today}</p></div><button class="btn g" onclick="exam()">Режим экзамена</button></div><h3>Тренировки</h3><div class="grid">`+Object.keys(NAMES).map(m=>`<button class="box" onclick="start('${m}')"><span class="ico">${ICON[m]}</span><b>${NAMES[m]}</b><progress max="${DATA[m].length}" value="${done(m)}"></progress><small>${done(m)} из ${DATA[m].length}</small></button>`).join('')+'</div>');buddy()}
-// ===== Человечек =====
-let buddyT=null;
-function buddy(){const hero=document.querySelector&&document.querySelector('.hero');if(!hero||!hero.insertAdjacentHTML||!window.requestAnimationFrame)return;
- if(buddyT===null)buddyT=performance.now();
- hero.insertAdjacentHTML('beforeend',`<svg class="buddy" aria-hidden="true"><defs><radialGradient id="bh" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff3d6"/><stop offset=".55" stop-color="#f3b765"/><stop offset="1" stop-color="#9a5b22"/></radialGradient><clipPath id="bc"><rect x="-500" y="-500" width="1500" height="502"/></clipPath></defs><ellipse fill="#0007"/><g></g></svg>`);
- const svg=hero.querySelector('.buddy'),g=svg.querySelector('g'),sh=svg.querySelector('ellipse');
- // точки: голова, шея, таз, локоть и кисть Л, локоть и кисть П, колено и стопа Л, колено и стопа П
+function home(){const today=week()[6].n;view(`<h1>Aviation English</h1><div class="hero"><div class="pic" aria-hidden="true"><span class="prop"><i></i></span></div><div class="info"><p><b>Говори уверенно в эфире</b>🔥 Дней подряд: ${streak()}<br>Сегодня ответов: ${today}</p></div><button class="btn g" onclick="exam()">Режим экзамена</button></div><h3>Тренировки</h3><div class="grid">`+Object.keys(NAMES).map(m=>`<button class="box" onclick="start('${m}')"><span class="ico">${ICON[m]}</span><b>${NAMES[m]}</b><progress max="${DATA[m].length}" value="${done(m)}"></progress><small>${done(m)} из ${DATA[m].length}</small></button>`).join('')+'</div>');buddy('home')}
+// ===== Человечек: тур по главным разделам =====
+const TOUR={i:0,t0:null};let touched=false;
+if(window.addEventListener)addEventListener('touchstart',()=>touched=true,{capture:true,passive:true}),addEventListener('mousedown',()=>touched=true,true);
+function buddy(page){if(!window.requestAnimationFrame||!document.querySelector)return;
+ if(['home','stats','lib'][TOUR.i]!=page)return;
+ const host=document.querySelector(page=='home'?'.hero':page=='stats'?'.chart':'#lib .item');if(!host)return;
+ const box=page=='stats'?host.parentNode:host;box.style.position='relative';box.style.overflow='visible';box.style.zIndex=3;
  const P=s=>s.split(' ').map(p=>p.split(',').map(Number));
- const hang=P('0,14 0,22 0,37 -13,13 -10,0 13,13 10,0 -5,47 -6,57 5,47 6,57'),
- pull=P('0,-15 0,-6 0,11 -17,-7 -10,0 17,-7 10,0 -6,23 -8,34 6,23 8,34'),
- stand=P('0,-46 0,-35 0,-19 -9,-29 -12,-19 9,-29 12,-19 -5,-10 -7,0 5,-10 7,0'),
- crouch=P('0,-31 0,-22 0,-11 -12,-18 -16,-9 12,-18 16,-9 -11,-10 -7,0 11,-10 7,0'),
- tuck=P('0,-36 0,-29 0,-17 -10,-24 -6,-19 10,-24 6,-19 -9,-27 -5,-13 9,-27 5,-13'),
- sit=P('0,-27 0,-17 0,-2 -12,-10 -17,-1 12,-10 17,-1 -11,0 -10,18 11,0 10,18'),
- fly=P('0,-44 0,-33 0,-19 -11,-41 -17,-52 11,-41 17,-52 -8,-13 -12,-4 8,-13 12,-4'),
- wave=P('0,-46 0,-35 0,-19 -9,-29 -12,-19 12,-37 15,-51 -5,-10 -7,0 5,-10 7,0');
- const mix=(a,b,u)=>a.map((p,i)=>[p[0]+(b[i][0]-p[0])*u,p[1]+(b[i][1]-p[1])*u]),ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
- const line=(pts,w,c)=>`<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
- const limb=(pts,w)=>line(pts,w+2,'#5a3312')+line(pts,w,'#d98f3e')+line(pts.map(p=>[p[0]-1,p[1]-1]),w*.35,'#ffd9a0');
- const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
- function frame(){if(!svg.isConnected)return;const t=still?99:(performance.now()-buddyT)/1000,W=hero.clientWidth,
-  edge=[W*.72,0],roof=[W*.77,W*.625*.49];let p=stand,a=edge,rot=0,hidden=false,shadow=1,seg=(x,y)=>ease((t-x)/(y-x));
-  if(t<1){svg.style.opacity=0}else{svg.style.opacity=1;
-  if(t<2.2){p=hang.map(q=>[q[0],q[1]]);const u=seg(1,1.5);p[4]=[-10,6-6*u];p[6]=[10,6-6*u];hidden=true;shadow=0}
-  else if(t<3.6){p=mix(hang,pull,seg(2.2,3.4));hidden=true;shadow=0}
-  else if(t<4.4){const u=seg(3.6,4.4);p=u<.5?mix(pull,crouch,u*2):mix(crouch,stand,u*2-1)}
-  else if(t<4.8)p=mix(stand,crouch,seg(4.4,4.8));
-  else if(t<5.7){const u=(t-4.8)/.9;p=u<.25?mix(crouch,tuck,u*4):u>.75?mix(tuck,crouch,(u-.75)*4):tuck;a=[edge[0],edge[1]-42*4*u*(1-u)];rot=360*ease(u);shadow=1-3*u*(1-u)}
-  else if(t<6.3)p=mix(crouch,stand,seg(5.7,6.3));
-  else if(t<7.1)p=mix(stand,sit,seg(6.3,7.1));
-  else if(t<9.6){p=sit.map(q=>[q[0],q[1]]);const s=Math.sin((t-7.1)*5);p[8][0]+=s*5;p[10][0]-=s*5;p[0][0]+=Math.sin(t*2)*1.5}
-  else if(t<10.3)p=mix(sit,crouch,seg(9.6,10.3));
-  else if(t<11.3){const u=t-10.3;p=u<.2?mix(crouch,fly,u*5):u>.75?mix(fly,crouch,(u-.75)*4):fly;a=[edge[0]+(roof[0]-edge[0])*u,edge[1]+(roof[1]-edge[1])*u-55*4*u*(1-u)];shadow=u>.8?(u-.8)*5:0}
-  else{a=roof;if(t<12)p=mix(crouch,stand,seg(11.3,12));else if(t<15){p=mix(stand,wave,seg(12,12.5)-seg(14.5,15));p=p.map(q=>[q[0],q[1]]);if(t>12.5&&t<14.5)p[6][0]+=Math.sin(t*11)*5}
-   else{const b=Math.sin(t*2);p=stand.map((q,i)=>[q[0],q[1]+(i<7?b:0)])}}
-  }
-  const[h,n,hip,el,hl,er,hr,kl,fl,kr,fr]=p;
-  g.setAttribute('transform',`translate(${a})`);g.setAttribute('clip-path',hidden?'url(#bc)':'');
-  g.innerHTML=`<g transform="rotate(${rot} 0 -23)">`+limb([hip,kl,fl],4.5)+limb([hip,kr,fr],4.5)+limb([n,hip],6)+limb([n,el,hl],3.6)+limb([n,er,hr],3.6)+
-   `<circle cx="${h[0]}" cy="${h[1]}" r="9.5" fill="url(#bh)" stroke="#5a3312"/>`+[-3.4,3.4].map(x=>`<ellipse cx="${h[0]+x}" cy="${h[1]-1.5}" rx="2.3" ry="${t%3.3<.12?.4:2.9}" fill="#fff"/><circle cx="${h[0]+x+.4}" cy="${h[1]-1}" r="1.2" fill="#1a1208"/>`).join('')+
-   `<path d="M${h[0]-3.5} ${h[1]+3.5}q3.5 3 7 0" fill="none" stroke="#5a2a10" stroke-width="1.3" stroke-linecap="round"/></g>`;
-  sh.setAttribute('cx',a[0]);sh.setAttribute('cy',a[1]+1);sh.setAttribute('rx',13*shadow);sh.setAttribute('ry',2.6*shadow);
+ // голова, шея, таз, локоть и кисть Л, локоть и кисть П, колено и стопа Л, колено и стопа П
+ const hang=P('0,14 0,22 0,37 -13,13 -10,0 13,13 10,0 -5,47 -6,57 5,47 6,57'),pull=P('0,-15 0,-6 0,11 -17,-7 -10,0 17,-7 10,0 -6,23 -8,34 6,23 8,34'),
+ stand=P('0,-46 0,-35 0,-19 -9,-29 -12,-19 9,-29 12,-19 -5,-10 -7,0 5,-10 7,0'),crouch=P('0,-31 0,-22 0,-11 -12,-18 -16,-9 12,-18 16,-9 -11,-10 -7,0 11,-10 7,0'),
+ tuck=P('0,-36 0,-29 0,-17 -10,-24 -6,-19 10,-24 6,-19 -9,-27 -5,-13 9,-27 5,-13'),sit=P('0,-27 0,-17 0,-2 -12,-10 -17,-1 12,-10 17,-1 -11,0 -10,18 11,0 10,18'),
+ fly=P('0,-44 0,-33 0,-19 -11,-41 -17,-52 11,-41 17,-52 -8,-13 -12,-4 8,-13 12,-4');
+ const mix=(a,b,u)=>a.map((p,i)=>[p[0]+(b[i][0]-p[0])*u,p[1]+(b[i][1]-p[1])*u]),ease=u=>u<0?0:u>1?1:u*u*(3-2*u),copy=p=>p.map(q=>[...q]);
+ const W=box.clientWidth,S=[],add=(d,kind,a,b=a)=>S.push({d,kind,a,b});
+ if(page=='home'){const e=[W*.72,0],r=[W*.77,W*.625*.49],edge=[W*.9,W*.625*.53];
+  add(1,'none',e);add(1.2,'hands',e);add(1.4,'pull',e);add(.8,'up',e);add(.4,'crouch',e);add(.9,'salto',e);add(.6,'rise',e);add(.8,'sitdown',e);add(2.5,'sit',e);add(.7,'getup',e);add(1,'jump',e,r);add(.7,'rise',r);add(2.6,'wave',r);add(1.3,'walk',r,edge);add(1,'out',edge)}
+ else if(page=='stats'){const bars=[...host.querySelectorAll('i')].map(i=>({x:i.offsetLeft,w:i.offsetWidth,top:i.offsetTop,h:i.offsetHeight,g:i.offsetTop+i.offsetHeight}));if(!bars.length)return;
+  const g=bars[0].g;let at=[bars[0].x,g];add(1,'in',at);
+  bars.forEach((b,k)=>{const mid=b.x+b.w/2;
+   if(b.h>8){const top=[mid,b.top];if(at[1]==g){const foot=[b.x-3,g];add(.5,'walk',at,foot);add(1.3,'climb',foot,[b.x+4,b.top]);add(.4,'walk',[b.x+4,b.top],top)}else add(.8,'jump',at,top);add(.5,'rise',top);at=top}
+   else{const p=[mid,g];if(at[1]!=g)add(.9,'jump',at,p);else add(.55,'walk',at,p);at=p}});
+  const end=[W-24,g];add(.8,at[1]!=g?'jump':'walk',at,end);add(1.1,'out',end)}
+ else{const a=[W*.62,0],b=[W*.82,0];add(1,'in',a);add(1,'walk',a,b);add(.8,'sitdown',b);add(1e9,'sit',b)}
+ box.querySelectorAll('.buddy').forEach(e=>e.remove());
+ box.insertAdjacentHTML('beforeend',`<svg class="buddy" aria-hidden="true"><defs><radialGradient id="bh" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff3d6"/><stop offset=".55" stop-color="#f3b765"/><stop offset="1" stop-color="#9a5b22"/></radialGradient><clipPath id="bc"><rect x="-500" y="-500" width="1500" height="502"/></clipPath></defs><g></g><g></g></svg>`);
+ const svg=box.querySelector('.buddy'),fx=svg.querySelectorAll('g')[0],g=svg.querySelectorAll('g')[1];
+ const line=(p,w,c)=>`<polyline points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const limb=(p,w)=>line(p,w+2,'#5a3312')+line(p,w,'#d98f3e')+line(p.map(q=>[q[0]-1,q[1]-1]),w*.35,'#ffd9a0');
+ if(TOUR.t0===null)TOUR.t0=performance.now();const me=TOUR.i;
+ function frame(){if(!svg.isConnected||TOUR.i!=me)return;const now=performance.now(),total=(now-TOUR.t0)/1000;let t=total,k=0;
+  while(k<S.length&&t>=S[k].d)t-=S[k++].d;
+  if(k==S.length){svg.remove();TOUR.i++;TOUR.t0=null;if(!touched)(TOUR.i==1?stats:library)(),document.querySelectorAll('nav button').forEach((b,n)=>b.classList.toggle('sel',n==TOUR.i));return}
+  const s=S[k],u=Math.min(t/s.d,1),v=ease(u),kd=s.kind;let p=stand,x=s.a[0]+(s.b[0]-s.a[0])*u,y=s.a[1]+(s.b[1]-s.a[1])*u,rot=0,sc=1,sx=1,clip=false,op=1,portal=0;
+  if(kd=='none')op=0;
+  else if(kd=='hands'){p=copy(hang);p[4][1]=p[6][1]=6-6*ease(u*2);clip=true}
+  else if(kd=='pull'){p=mix(hang,pull,v);clip=true}
+  else if(kd=='up')p=u<.5?mix(pull,crouch,u*2):mix(crouch,stand,u*2-1);
+  else if(kd=='crouch')p=mix(stand,crouch,v);
+  else if(kd=='salto'){p=u<.25?mix(crouch,tuck,u*4):u>.75?mix(tuck,crouch,(u-.75)*4):tuck;y-=42*4*u*(1-u);rot=360*v}
+  else if(kd=='rise')p=mix(crouch,stand,v);
+  else if(kd=='sitdown')p=mix(stand,sit,v);
+  else if(kd=='sit'){p=copy(sit);const w=Math.sin(total*5);p[8][0]+=w*5;p[10][0]-=w*5}
+  else if(kd=='getup')p=mix(sit,crouch,v);
+  else if(kd=='jump'){p=u<.2?mix(crouch,fly,u*5):u>.75?mix(fly,crouch,(u-.75)*4):fly;y-=45*4*u*(1-u)}
+  else if(kd=='wave'){p=copy(stand);const m=ease(u*5)*ease((1-u)*5);p[5]=[9+3*m,-29-8*m];p[6]=[12+3*m+Math.sin(total*11)*5*m,-19-32*m]}
+  else if(kd=='walk'){p=copy(stand);const w=Math.sin(total*11);[[7,8,1],[9,10,-1]].forEach(([a,b,d])=>{p[a][0]+=w*d*5;p[b][0]+=w*d*9;p[b][1]-=Math.max(0,w*d)*5});p[4][0]-=w*7;p[6][0]+=w*7}
+  else if(kd=='climb'){p=copy(pull);const w=Math.sin(total*12);p[4]=[-4,-22+w*8];p[6]=[8,-22-w*8];p[8][1]-=14-w*6;p[10][1]-=14+w*6;y-=6}
+  else if(kd=='in'){sc=v;sx=.2+.8*v;portal=1-u*u;rot=(1-v)*-200}
+  else if(kd=='out'){p=mix(stand,fly,v);sc=1-ease((u-.35)/.65);sx=1-.8*ease((u-.3)/.6);portal=Math.sin(Math.PI*u);rot=ease((u-.4)/.6)*220}
+  const[h,n,hip,el,hl,er,hr,kl,fl,kr,fr]=p,z=page=='stats'?.82:1;
+  fx.innerHTML=portal>0?[0,1,2,3].map(i=>`<ellipse cx="${x}" cy="${y-24*z}" rx="${(10+i*6)*portal}" ry="${(24+i*7)*portal}" fill="${i?'none':'#8fd4ff55'}" stroke="${i%2?'#b58cff':'#6fe6ff'}" stroke-width="${3-i*.5}" stroke-dasharray="${14+i*5} 8" stroke-dashoffset="${total*(i%2?90:-90)}" opacity="${portal}" transform="rotate(${Math.sin(total*9+i)*9} ${x} ${y-24*z})"/>`).join(''):'';
+  box.style.filter=portal>.6?`hue-rotate(${Math.sin(total*25)*18}deg)`:'';
+  g.setAttribute('opacity',op);g.setAttribute('transform',`translate(${x} ${y}) scale(${sc*sx*z} ${sc*z})`);g.setAttribute('clip-path',clip?'url(#bc)':'');
+  g.innerHTML=`<g transform="rotate(${rot} 0 -23)">`+limb([hip,kl,fl],4.5)+limb([hip,kr,fr],4.5)+limb([n,hip],6)+limb([n,el,hl],3.6)+limb([n,er,hr],3.6)+`<circle cx="${h[0]}" cy="${h[1]}" r="9.5" fill="url(#bh)" stroke="#5a3312"/>`+
+  [-3.4,3.4].map(e=>`<ellipse cx="${h[0]+e}" cy="${h[1]-1.5}" rx="2.3" ry="${total%3.3<.12?.4:2.9}" fill="#fff"/><circle cx="${h[0]+e+.4}" cy="${h[1]-1}" r="1.2" fill="#1a1208"/>`).join('')+`<path d="M${h[0]-3.5} ${h[1]+3.5}q3.5 3 7 0" fill="none" stroke="#5a2a10" stroke-width="1.3" stroke-linecap="round"/></g>`;
   requestAnimationFrame(frame)}
- frame()}
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)frame()}
 function flash(s){if(!document.createElement)return;const e=document.createElement('div');e.className='toast';e.textContent=s>=80?'✨':s>=50?'👍':'💪';document.body.appendChild(e);setTimeout(()=>e.remove(),800)}
 function start(m){mode=m;const l=latest();
  queue=DATA[m].map(x=>[l[m+key(m,x)]?.s??50,Math.random(),x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,10).map(a=>a[2]);
@@ -378,7 +392,7 @@ const read=()=>{try{return JSON.parse(localStorage.getItem('ae-read'))||[]}catch
 const back=(f,t)=>`<button class="back" onclick="${f}">‹ ${t}</button>`;
 const row=(f,t,n='')=>`<button class="box item" onclick="${f}"><span>${t}<small>${n}</small></span><b>›</b></button>`;
 const refs=sec=>Object.entries(tree()[sec]).flatMap(([sub,list])=>list.map(([title,...body])=>({sub,title,sec,body})));
-function library(){view('<h1>📚 Библиотека</h1><input placeholder="Поиск: perfect, mayday..." oninput="find(this.value)"><div id="lib"></div>');find('');keep(library)}
+function library(){view('<h1>📚 Библиотека</h1><input placeholder="Поиск: perfect, mayday..." oninput="find(this.value)"><div id="lib"></div>');find('');keep(library);buddy('lib')}
 function find(q){q=q.trim().toLowerCase();
  if(!q){$('lib').innerHTML=SEC.map((n,i)=>row(`libSec(${i})`,SI[i]+' '+n,`Уроков: ${lessons().filter(l=>l.sec==n).length}, справок: ${refs(n).length}`)).join('')+'<h3>Ссылки</h3>'+LINKS.map(([t,u])=>`<a class="box" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('');return}
  const hit=x=>(x.title+' '+x.body.join(' ')).toLowerCase().includes(q);
@@ -397,7 +411,7 @@ function stats(){const h=load(),avg=a=>Math.round(a.reduce((n,r)=>n+r.s,0)/a.len
  const rows=Object.keys(NAMES).map(m=>({m,a:h.filter(r=>r.m==m).slice(-30)}));
  const weak=rows.filter(r=>r.a.length).sort((a,b)=>avg(a.a)-avg(b.a))[0];
  const bad=Object.values(latest()).filter(r=>r.s<80).slice(-7);
- view('<h1>Мой прогресс</h1><div class="box"><b>Ответы за 7 дней</b><div class="chart">'+week().map((d,i,w)=>`<span><i style="height:${Math.max(4,90*d.n/Math.max(1,...w.map(x=>x.n)))}px"></i>${d.l}</span>`).join('')+'</div></div><div class="grid">'+badges()+'</div>'+(h.length?`<div class="box">Ответов: <b>${h.length}</b>. Дней занятий: <b>${new Set(h.map(r=>new Date(r.t).toDateString())).size}</b></div>`+rows.map(r=>`<div class="box">${NAMES[r.m]}: <b>${r.a.length?avg(r.a)+'%':'ещё не было'}</b><progress max="100" value="${r.a.length?avg(r.a):0}"></progress></div>`).join('')+(weak?`<button class="btn" onclick="start('${weak.m}')">Тренировать слабое: ${NAMES[weak.m]}</button>`:'')+(bad.length?'<div class="box"><b>Повторить</b>'+bad.map(r=>`<small>${r.id}</small>`).join('')+'</div>':''):'<p>Пройди первую тренировку, и здесь появится анализ.</p>')+'<small>Это твоя самооценка и точность на слух, а не уровень ИКАО.</small>')}
+ view('<h1>Мой прогресс</h1><div class="box"><b>Ответы за 7 дней</b><div class="chart">'+week().map((d,i,w)=>`<span><i style="height:${Math.max(4,90*d.n/Math.max(1,...w.map(x=>x.n)))}px"></i>${d.l}</span>`).join('')+'</div></div><div class="grid">'+badges()+'</div>'+(h.length?`<div class="box">Ответов: <b>${h.length}</b>. Дней занятий: <b>${new Set(h.map(r=>new Date(r.t).toDateString())).size}</b></div>`+rows.map(r=>`<div class="box">${NAMES[r.m]}: <b>${r.a.length?avg(r.a)+'%':'ещё не было'}</b><progress max="100" value="${r.a.length?avg(r.a):0}"></progress></div>`).join('')+(weak?`<button class="btn" onclick="start('${weak.m}')">Тренировать слабое: ${NAMES[weak.m]}</button>`:'')+(bad.length?'<div class="box"><b>Повторить</b>'+bad.map(r=>`<small>${r.id}</small>`).join('')+'</div>':''):'<p>Пройди первую тренировку, и здесь появится анализ.</p>')+'<small>Это твоя самооценка и точность на слух, а не уровень ИКАО.</small>');buddy('stats')}
 home();
 // свайп слева направо: назад
 (()=>{if(!document.addEventListener)return;let x,y,at;
