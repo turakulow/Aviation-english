@@ -97,36 +97,83 @@ DATA.si=Q.concat(...S.map(c=>T.map(f=>f(...c))));
 DATA.vo=[...new Map(DATA.vo.map(x=>[x.en,x])).values()];
 for(const [k,f] of [["ph",x=>x.en],["si",x=>x[0]],["li",x=>x]])DATA[k]=[...new Map(DATA[k].map(x=>[f(x),x])).values()];
 })();
-const NAMES={ph:'Фразеология',vo:'Словарь',li:'Аудирование',si:'Ситуации'};
-const HINT={ph:'Вспомни фразу по-английски',vo:'Авиационные термины',li:'Слушай и записывай',si:'Отвечай вслух за 60 секунд'};
+DATA.gr=`If the weather ___ worse, I would turn back.|got,gets,will get|Second Conditional: после if прошедшая форма, ситуация воображаемая.
+If we had waited, we ___ fewer options.|would have had,would have,had had|Third Conditional: прошлое уже не изменить.
+If the pressure drops, I ___ land.|will,would have,had|First Conditional: реальное будущее.
+I ___ the engine instruments when I noticed smoke.|was checking,have checked,check|Past Continuous: фон для другого события.
+We ___ already passed the point when the radio failed.|had,have,were|Past Perfect: раньше другого прошедшего.
+I ___ aviation English since spring.|have been studying,study,am studying|since требует Perfect.
+We ___ a bird a few minutes ago.|struck,have struck,had struck|ago: Past Simple.
+We ___ a bird and request return.|have struck,had struck,were striking|Present Perfect: результат важен сейчас.
+As soon as I ___ more, I will call you.|know,will know,would know|После as soon as не ставят will.
+Only then ___ the tower.|did we call,we called,we did call|После Only then идёт инверсия.
+The controller advised us ___ short of the runway.|to hold,holding,hold|advise someone to do.
+I suggest ___ to the alternate.|diverting,to divert,divert|suggest + -ing.
+We were unable ___ the gear.|to lower,lowering,lower|unable to + глагол.
+The runway ___ by the time we arrived.|had been cleared,has cleared,was clearing|Passive Past Perfect.
+The passenger ___ by a doctor at the moment.|is being examined,is examining,examines|Passive Present Continuous.
+You should ___ the checklist.|follow,to follow,following|После модального глагола без to.
+Ice must ___ before take-off.|be removed,remove,be removing|Modal Passive.
+We had to descend ___ icing.|because of,because,due|because of + существительное.
+___ the strong wind, we landed safely.|Despite,Although,However|despite + существительное.
+There is not ___ fuel to hold.|much,many,a few|fuel неисчисляемое: much.`.split('\n').map(l=>{const[q,o,why]=l.split('|');const a=o.split(',');return{en:q,o:a,why}});
+const FOLLOW=['Why did you choose that option?','What if the weather got worse?','What if you had less fuel?','What else could you have done?','How would you explain this to a non-pilot?','Could you give an example?','What would you do differently next time?','What is the biggest risk here?'];
+const ROUTES=[
+['Briefing: you are departing with wind two four zero at one two knots, runway two four, rain showers nearby.','Start-up approved, expect runway two four, QNH one zero zero eight.','Runway two four, cleared for take-off.','After take-off the engine starts running rough. What do you tell ATC?','Say your intentions and persons on board.','Debrief: what happened and why did you choose to return?','Debrief: what would you change next time?'],
+['Briefing: you are arriving at a busy aerodrome with a thunderstorm moving towards the field.','Descend to flight level eight zero, expect holding.','Windshear reported on final by the preceding aircraft.','A passenger has chest pain. What do you tell ATC?','Destination is now below minima. What is your decision?','Debrief: how did you decide where to go?','Debrief: how did you inform the passengers?'],
+['Briefing: you are taxiing on a wet apron, taxiway Bravo is partly closed.','Taxi to holding point runway one six via Alpha.','Hold short of runway one six, vehicle on the runway.','You see smoke in the cabin during taxi. What do you say?','Do you require fire services? Say again your position.','Debrief: describe the event in the past tense.','Debrief: how could the risk be reduced?']];
+let route,all=[],pos=0,rc;
+const nav=(b,n)=>`<div class="row"><button class="btn" onclick="${b}">← Назад</button><button class="btn" onclick="${n}">Дальше →</button></div>`;
+const recBox='<button class="btn" id="rb" onclick="rec()">🎙 Записать ответ</button><div id="au"></div>';
+function stopRec(){if(rc){rc.cancel=true;if(rc.state!='inactive')rc.stop();rc=null}}
+async function rec(){if(rc&&rc.state=='recording'){rc.stop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),r=new MediaRecorder(st),parts=[];rc=r;
+ r.ondataavailable=e=>parts.push(e.data);
+ r.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(r.cancel)return;$('au').innerHTML=`<audio controls style="width:100%" src="${URL.createObjectURL(new Blob(parts,{type:r.mimeType}))}"></audio>`;$('rb').textContent='🎙 Записать заново'};
+ r.start();$('rb').textContent='⏹ Остановить'}catch(e){$('au').textContent='Нет доступа к микрофону. Разреши его в настройках Safari.'}}
+let fq='';
+function follow(){fq=FOLLOW[Math.random()*FOLLOW.length|0];$('fu').innerHTML=`<div class="box">${fq}</div><button class="btn" onclick="speak(fq)">🔊 Слушать</button>`}
+function go(d){pos=Math.max(0,pos+d);next()}
+function answer(i){const x=queue[0],ok=x.o[i]==x.o[0];record(x.en,ok?100:0);$('out').innerHTML=`<div class="box"><b>${ok?'Верно':'Неверно'}: ${x.o[0]}</b><p>${x.why}</p></div>`}
+function exam(i){if(i==null){route=ROUTES[Math.random()*3|0];i=0}i=Math.max(0,i);
+ const steps=['Could you tell me a little about yourself?','What is your background in aviation?','What is the most challenging part of your job?',...route];
+ if(i>=steps.length)return assess();
+ fq=steps[i];view(`<small>${i<3?'Интервью':i<8?'Маршрут':'Разбор полёта'}: ${i+1} из ${steps.length}</small><div class="box big">${fq}</div><button class="btn" onclick="speak(fq)">🔊 Слушать</button><p id="msg"></p>`+recBox+nav(i?`exam(${i-1})`:'home()',`exam(${i+1})`))}
+const CRIT=['Произношение','Грамматика','Словарь','Беглость','Понимание','Взаимодействие'];
+function assess(){mode='ex';view('<h1>Самооценка</h1>'+CRIT.map((c,i)=>`<div class="box">${c}<div class="row">`+[['Слабо',0],['Средне',50],['Хорошо',100]].map(([t,s])=>`<button class="btn" onclick="mode='ex';record('Экзамен: ${c}',${s});this.parentNode.textContent='${t} ✓'">${t}</button>`).join('')+'</div></div>').join('')+nav('exam(9)','stats()'))}
+if(typeof navigator!='undefined'&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js');
+const NAMES={gr:'Грамматика',ph:'Фразеология',vo:'Словарь',li:'Аудирование',si:'Ситуации'};
+const HINT={gr:'Времена и конструкции, ошибки вернутся первыми',ph:'Вспомни фразу по-английски',vo:'Авиационные термины',li:'Слушай и записывай',si:'Отвечай вслух за 60 секунд'};
 const $=id=>document.getElementById(id);
 let memory=[],timer,queue=[],mode,total;
 function load(){try{return JSON.parse(localStorage.getItem('ae-history'))||memory}catch(e){return memory}}
 function record(id,score){memory=load().concat({m:mode,id,s:score,t:Date.now()}).slice(-3000);try{localStorage.setItem('ae-history',JSON.stringify(memory))}catch(e){}}
 function latest(){const o={};load().forEach(r=>o[r.m+r.id]=r);return o}
-function view(html){clearInterval(timer);if(window.speechSynthesis)speechSynthesis.cancel();$('app').innerHTML=html;scrollTo(0,0)}
+function view(html){clearInterval(timer);stopRec();if(window.speechSynthesis)speechSynthesis.cancel();$('app').innerHTML=html;scrollTo(0,0)}
 const key=(m,x)=>m=='li'?x:m=='si'?x[0]:x.en;
 function done(m){const l=latest();return DATA[m].filter(x=>l[m+key(m,x)]?.s>=80).length}
-function home(){view('<h1>✈️ Aviation English</h1>'+Object.keys(NAMES).map(m=>`<button class="box" onclick="start('${m}')"><b>${NAMES[m]}</b><small>${HINT[m]}</small><progress max="${DATA[m].length}" value="${done(m)}"></progress><small>Освоено ${done(m)} из ${DATA[m].length}</small></button>`).join(''))}
+function home(){view('<h1>✈️ Aviation English</h1><button class="btn g" onclick="exam()">🎧 Режим экзамена</button>'+Object.keys(NAMES).map(m=>`<button class="box" onclick="start('${m}')"><b>${NAMES[m]}</b><small>${HINT[m]}</small><progress max="${DATA[m].length}" value="${done(m)}"></progress><small>Освоено ${done(m)} из ${DATA[m].length}</small></button>`).join(''))}
 function start(m){mode=m;const l=latest();
  queue=DATA[m].map(x=>[l[m+key(m,x)]?.s??50,Math.random(),x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,10).map(a=>a[2]);
- total=queue.length;next()}
-function next(){
+ total=queue.length;all=queue;pos=0;next()}
+function next(){queue=all.slice(pos);
  if(!queue.length)return view('<h1>Тренировка окончена</h1><p>Результаты сохранены.</p><button class="btn" onclick="start(mode)">Ещё раз</button><button class="btn" onclick="stats()">Посмотреть анализ</button>');
- const x=queue[0],head=`<small>${NAMES[mode]}: ${total-queue.length+1} из ${total}</small>`;
- if(mode=='li'){view(head+'<button class="btn" onclick="speak(queue[0])">🔊 Слушать</button><button class="btn" onclick="speak(queue[0],.65)">🐢 Медленно</button><p id="msg"><small>Нет звука? Выключи беззвучный режим и прибавь громкость.</small></p><input id="in" placeholder="Что услышал?" autocapitalize="off" autocorrect="off"><div id="out"><button class="btn g" onclick="check()">Проверить</button></div>')}
- else if(mode=='si'){view(head+`<div class="box big">${x[0]}</div><button class="btn" onclick="speak(queue[0][0])">🔊 Слушать вопрос</button><p id="msg"></p><button class="btn" onclick="count()">⏱ <span id="time">60 секунд</span></button><div id="out"><button class="btn" onclick="sample()">Показать образец</button></div>`)}
- else view(head+`<button class="flip" onclick="flip(this)"><span class="in"><span>${x.ru}</span><span>${x.en}</span></span></button><small>Нажми на карточку, чтобы перевернуть</small><p id="msg"></p><div id="out"></div>`)}
+ const x=queue[0],head=`<small>${NAMES[mode]}: ${pos+1} из ${total}</small>`;
+ if(mode=='gr'){view(head+`<div class="box big">${x.en}</div><div id="out">`+x.o.map((o,i)=>[Math.random(),`<button class="btn" onclick="answer(${i})">${o}</button>`]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('')+'</div>')}
+ else if(mode=='li'){view(head+'<button class="btn" onclick="speak(queue[0])">🔊 Слушать</button><button class="btn" onclick="speak(queue[0],.65)">🐢 Медленно</button><p id="msg"><small>Нет звука? Выключи беззвучный режим и прибавь громкость.</small></p><input id="in" placeholder="Что услышал?" autocapitalize="off" autocorrect="off"><div id="out"><button class="btn g" onclick="check()">Проверить</button></div>')}
+ else if(mode=='si'){view(head+`<div class="box big">${x[0]}</div><button class="btn" onclick="speak(queue[0][0])">🔊 Слушать вопрос</button><p id="msg"></p>`+recBox+`<button class="btn" onclick="count()">⏱ <span id="time">60 секунд</span></button><div id="out"><button class="btn" onclick="sample()">Показать образец</button></div>`)}
+ else view(head+`<button class="flip" onclick="flip(this)"><span class="in"><span>${x.ru}</span><span>${x.en}</span></span></button><small>Нажми на карточку, чтобы перевернуть</small><p id="msg"></p><div id="out"></div>`)
+ $('app').insertAdjacentHTML('beforeend',nav(pos?'go(-1)':'home()','go(1)'))}
 const rate='<div class="row"><button class="btn r" onclick="mark(0)">Не смог</button><button class="btn" onclick="mark(50)">С трудом</button><button class="btn g" onclick="mark(100)">Уверенно</button></div>';
 function flip(c){c.classList.toggle('on');if(!$('out').innerHTML)$('out').innerHTML='<button class="btn" onclick="speak(queue[0].en)">🔊 Слушать</button>'+rate}
-function sample(){const x=queue[0];$('out').innerHTML=`<div class="box">${x[1]}</div><button class="btn" onclick="speak(queue[0][1])">🔊 Слушать образец</button><div class="box"><b>Разбор</b><p>${x[2]}</p><small>Ещё пример: ${x[3]}</small></div>`+rate}
-function mark(s){const x=queue.shift();record(key(mode,x),s);next()}
+function sample(){const x=queue[0];$('out').innerHTML=`<div class="box">${x[1]}</div><button class="btn" onclick="speak(queue[0][1])">🔊 Слушать образец</button><div class="box"><b>Разбор</b><p>${x[2]}</p><small>Ещё пример: ${x[3]}</small></div><button class="btn" onclick="follow()">❓ Уточняющий вопрос</button><div id="fu"></div>`+rate}
+function mark(s){record(key(mode,queue[0]),s);go(1)}
 function count(){clearInterval(timer);let n=60;timer=setInterval(()=>{$('time').textContent=--n?n+' с':'Время!';if(!n)clearInterval(timer)},1000)}
 function words(t){const d='zero one two three four five six seven eight nine'.split(' ');
  return t.toLowerCase().replace(/niner/g,'nine').replace(/[a-z]+/g,w=>d.includes(w)?d.indexOf(w):w).replace(/(\d)[\s-]+(?=\d)/g,'$1').match(/[a-z0-9]+/g)||[]}
 function check(){const need=words(queue[0]),got=words($('in').value);
  const s=Math.round(100*need.filter(w=>{const i=got.indexOf(w);if(i<0)return false;got.splice(i,1);return true}).length/need.length);
- record(queue[0],s);$('out').innerHTML=`<div class="box"><b>Совпадение ${s}%</b><br>${queue[0]}</div><button class="btn" onclick="queue.shift();next()">Дальше</button>`}
+ record(queue[0],s);$('out').innerHTML=`<div class="box"><b>Совпадение ${s}%</b><br>${queue[0]}</div><button class="btn" onclick="go(1)">Следующее</button>`}
 function speak(text,speed=.9){const s=window.speechSynthesis,msg=$('msg');
  const fail=()=>{if(msg)msg.textContent='Звук не запустился. Открой страницу в Safari, не в окне внутри другого приложения.'};
  if(!s)return fail();
@@ -143,6 +190,6 @@ function stats(){const h=load(),avg=a=>Math.round(a.reduce((n,r)=>n+r.s,0)/a.len
  const rows=Object.keys(NAMES).map(m=>({m,a:h.filter(r=>r.m==m).slice(-30)}));
  const weak=rows.filter(r=>r.a.length).sort((a,b)=>avg(a.a)-avg(b.a))[0];
  const bad=Object.values(latest()).filter(r=>r.s<80).slice(-7);
- view('<h1>Мой прогресс</h1>'+(h.length?`<div class="box">Ответов: <b>${h.length}</b>. Дней занятий: <b>${new Set(h.map(r=>new Date(r.t).toDateString())).size}</b></div>`+rows.map(r=>`<div class="box">${NAMES[r.m]}: <b>${r.a.length?avg(r.a)+'%':'ещё не было'}</b><progress max="100" value="${r.a.length?avg(r.a):0}"></progress></div>`).join('')+`<button class="btn" onclick="start('${weak.m}')">Тренировать слабое: ${NAMES[weak.m]}</button>`+(bad.length?'<div class="box"><b>Повторить</b>'+bad.map(r=>`<small>${r.id}</small>`).join('')+'</div>':''):'<p>Пройди первую тренировку, и здесь появится анализ.</p>')+'<small>Это твоя самооценка и точность на слух, а не уровень ИКАО.</small>')}
+ view('<h1>Мой прогресс</h1>'+(h.length?`<div class="box">Ответов: <b>${h.length}</b>. Дней занятий: <b>${new Set(h.map(r=>new Date(r.t).toDateString())).size}</b></div>`+rows.map(r=>`<div class="box">${NAMES[r.m]}: <b>${r.a.length?avg(r.a)+'%':'ещё не было'}</b><progress max="100" value="${r.a.length?avg(r.a):0}"></progress></div>`).join('')+(weak?`<button class="btn" onclick="start('${weak.m}')">Тренировать слабое: ${NAMES[weak.m]}</button>`:'')+(bad.length?'<div class="box"><b>Повторить</b>'+bad.map(r=>`<small>${r.id}</small>`).join('')+'</div>':''):'<p>Пройди первую тренировку, и здесь появится анализ.</p>')+'<small>Это твоя самооценка и точность на слух, а не уровень ИКАО.</small>')}
 home();
 </script></body></html>
