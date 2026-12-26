@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Aviation English</title>
+<style>
+:root{--bg:#eef3f8;--card:#fff;--text:#10243a;--dim:#5a7088;--blue:#1565c0;--green:#1b7f4d;--red:#b3401f;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1929;--card:#132f4c;--text:#eaf3fc;--dim:#9db8d2;--blue:#3b8de0;--green:#43c58a;--red:#f08a65}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:17px/1.45 -apple-system,sans-serif;background:var(--bg);color:var(--text);padding:calc(16px + env(safe-area-inset-top)) 16px 100px;max-width:600px;margin:auto}
+h1{font-size:1.6rem;margin-bottom:12px}
+.box{display:block;width:100%;background:var(--card);border-radius:16px;padding:16px;margin:10px 0;border:0;color:inherit;font:inherit;text-align:left}
+small{display:block;color:var(--dim)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;margin:8px 0;font:600 1rem -apple-system,sans-serif;background:var(--blue);color:#fff}
+.g{background:var(--green)}.r{background:var(--red)}
+.row{display:flex;gap:10px}
+.big{min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.35rem}
+input{width:100%;font:inherit;padding:14px;border-radius:12px;border:1px solid var(--dim);background:var(--card);color:var(--text)}
+progress{width:100%;accent-color:var(--blue)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:var(--text);font:600 1rem -apple-system,sans-serif;padding:18px}
+</style></head><body>
+<div id="app"></div>
+<nav><button onclick="home()">🏠 Главная</button><button onclick="stats()">📊 Прогресс</button></nav>
+<script>
+const DATA={"vo":[{"en":"engine failure","ru":"отказ двигателя"},{"en":"engine flameout","ru":"самовыключение двигателя"},{"en":"bird strike","ru":"столкновение с птицей"},{"en":"smoke in the cockpit","ru":"дым в кабине"},{"en":"forced landing","ru":"вынужденная посадка"},{"en":"off-field landing","ru":"посадка вне аэродрома"},{"en":"icing","ru":"обледенение"},{"en":"windshear","ru":"сдвиг ветра"},{"en":"thunderstorm","ru":"гроза"},{"en":"crosswind","ru":"боковой ветер"},{"en":"visibility","ru":"видимость"},{"en":"cloud base","ru":"нижняя граница облаков"},{"en":"runway excursion","ru":"выкатывание с полосы"},{"en":"rejected take-off","ru":"прерванный взлёт"},{"en":"go-around","ru":"уход на второй круг"},{"en":"holding pattern","ru":"зона ожидания"},{"en":"alternate aerodrome","ru":"запасной аэродром"},{"en":"fuel remaining","ru":"остаток топлива"},{"en":"landing gear","ru":"шасси"},{"en":"flaps","ru":"закрылки"},{"en":"windshield crack","ru":"трещина лобового стекла"},{"en":"tyre burst","ru":"разрыв пневматика"},{"en":"tow bar","ru":"буксировочное водило"},{"en":"depressurization","ru":"разгерметизация"},{"en":"emergency descent","ru":"экстренное снижение"},{"en":"medical assistance","ru":"медицинская помощь"},{"en":"unruly passenger","ru":"буйный пассажир"},{"en":"priority landing","ru":"внеочередная посадка"},{"en":"readback","ru":"повтор указания пилотом"},{"en":"stuck microphone","ru":"залипшая тангента"}],"li":["Runway two four, line up and wait.","Hold short of runway one six, traffic on short final.","Descend to flight level one two zero, expect holding over the beacon.","Turn left heading two seven zero, vectoring for traffic.","Wind two one zero degrees, one eight knots, gusting two seven.","Go around, I say again, go around, vehicle on the runway.","Caution, windshear reported on final by the preceding aircraft.","Be advised, we saw pieces of rubber on the runway after your departure.","Due to thunderstorms, expect a delay of about four zero minutes.","Say again your intentions and number of persons on board."],"si":[["Could you tell me a little about yourself?","My name is Otabek. I am a general aviation pilot. At the moment I am working towards becoming a captain on the Antonov An-2."],["What do you like most about flying?","What I like most is that every flight is different. You have to plan carefully and still be ready to change your plan."],["What would you do in case of engine failure after take-off?","First, I would keep flying the aircraft and maintain a safe speed. At low height I would land more or less straight ahead. I would declare Mayday if time permitted."],["How does icing affect an aircraft?","Ice increases weight and drag and reduces lift. As a result, the stall speed goes up. I would leave icing conditions as soon as possible."],["A passenger feels seriously ill. What do you do?","I would declare an urgency, ask for a priority landing at the nearest suitable aerodrome and request medical assistance on arrival."],["Why is a readback important?","A readback lets the controller check that the pilot understood the clearance correctly. It helps to prevent runway incursions and level busts."],["Describe a situation when weather changed your plans.","Once the visibility was getting worse on my route. I decided to turn back early, because waiting longer would have reduced my options."],["What are the dangers of bird strikes?","Birds can damage the windshield, the wings or the engine. The risk is highest at low altitude, especially during take-off and landing."]],"ph":[{"ru":"Взлёт разрешён, полоса 24","en":"Runway 24, cleared for take-off"},{"ru":"Снижайтесь до эшелона 120","en":"Descend to flight level 120"},{"ru":"Доложите занятие эшелона 340","en":"Report reaching flight level 340"},{"ru":"Следуйте к точке ожидания","en":"Taxi to holding point"},{"ru":"Включите транспондер, код 4271","en":"Squawk 4271"},{"ru":"Ускорьте снижение до прохождения эшелона 240","en":"Expedite descent until passing flight level 240"},{"ru":"Сообщите вашу высоту","en":"Report altitude"},{"ru":"Разрешение на заход, полоса 16","en":"Cleared approach, runway 16"},{"ru":"Уходите на второй круг","en":"Go around"},{"ru":"Повторите последнее сообщение","en":"Say again"},{"ru":"Принято, выполняю","en":"Wilco"},{"ru":"Понял, ожидаю дальнейших указаний","en":"Roger, standing by"}]};
+const NAMES={ph:'Фразеология',vo:'Словарь',li:'Аудирование',si:'Ситуации'};
+const HINT={ph:'Вспомни фразу по-английски',vo:'Авиационные термины',li:'Слушай и записывай',si:'Отвечай вслух за 60 секунд'};
+const $=id=>document.getElementById(id);
+let memory=[],timer,queue=[],mode,total;
+function load(){try{return JSON.parse(localStorage.getItem('ae-history'))||memory}catch(e){return memory}}
+function record(id,score){memory=load().concat({m:mode,id,s:score,t:Date.now()}).slice(-3000);try{localStorage.setItem('ae-history',JSON.stringify(memory))}catch(e){}}
+function latest(){const o={};load().forEach(r=>o[r.m+r.id]=r);return o}
+function view(html){clearInterval(timer);if(window.speechSynthesis)speechSynthesis.cancel();$('app').innerHTML=html;scrollTo(0,0)}
+const key=(m,x)=>m=='li'?x:m=='si'?x[0]:x.en;
+function done(m){const l=latest();return DATA[m].filter(x=>l[m+key(m,x)]?.s>=80).length}
+function home(){view('<h1>✈️ Aviation English</h1>'+Object.keys(NAMES).map(m=>`<button class="box" onclick="start('${m}')"><b>${NAMES[m]}</b><small>${HINT[m]}</small><progress max="${DATA[m].length}" value="${done(m)}"></progress><small>Освоено ${done(m)} из ${DATA[m].length}</small></button>`).join(''))}
+function start(m){mode=m;const l=latest();
+ queue=DATA[m].map(x=>[l[m+key(m,x)]?.s??50,Math.random(),x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,10).map(a=>a[2]);
+ total=queue.length;next()}
+function next(){
+ if(!queue.length)return view('<h1>Тренировка окончена</h1><p>Результаты сохранены.</p><button class="btn" onclick="start(mode)">Ещё раз</button><button class="btn" onclick="stats()">Посмотреть анализ</button>');
+ const x=queue[0],head=`<small>${NAMES[mode]}: ${total-queue.length+1} из ${total}</small>`;
+ if(mode=='li'){view(head+'<button class="btn" onclick="speak(queue[0])">🔊 Слушать</button><button class="btn" onclick="speak(queue[0],.65)">🐢 Медленно</button><p id="msg"><small>Нет звука? Выключи беззвучный режим и прибавь громкость.</small></p><input id="in" placeholder="Что услышал?" autocapitalize="off" autocorrect="off"><div id="out"><button class="btn g" onclick="check()">Проверить</button></div>')}
+ else if(mode=='si'){view(head+`<div class="box big">${x[0]}</div><button class="btn" onclick="speak(queue[0][0])">🔊 Слушать вопрос</button><p id="msg"></p><button class="btn" onclick="count()">⏱ <span id="time">60 секунд</span></button><div id="out"><button class="btn" onclick="sample()">Показать образец</button></div>`)}
+ else view(head+`<div class="box big">${x.ru}</div><div id="out"><button class="btn" onclick="reveal()">Показать ответ</button></div>`)}
+const rate='<div class="row"><button class="btn r" onclick="mark(0)">Не смог</button><button class="btn" onclick="mark(50)">С трудом</button><button class="btn g" onclick="mark(100)">Уверенно</button></div>';
+function reveal(){$('out').innerHTML=`<div class="box big">${queue[0].en}</div><button class="btn" onclick="speak(queue[0].en)">🔊 Слушать</button><p id="msg"></p>`+rate}
+function sample(){$('out').innerHTML=`<div class="box">${queue[0][1]}</div><button class="btn" onclick="speak(queue[0][1])">🔊 Слушать образец</button>`+rate}
+function mark(s){const x=queue.shift();record(key(mode,x),s);next()}
+function count(){clearInterval(timer);let n=60;timer=setInterval(()=>{$('time').textContent=--n?n+' с':'Время!';if(!n)clearInterval(timer)},1000)}
+function words(t){const d='zero one two three four five six seven eight nine'.split(' ');
+ return t.toLowerCase().replace(/[a-z]+/g,w=>d.includes(w)?d.indexOf(w):w).replace(/(\d)[\s-]+(?=\d)/g,'$1').match(/[a-z0-9]+/g)||[]}
+function check(){const need=words(queue[0]),got=words($('in').value);
+ const s=Math.round(100*need.filter(w=>{const i=got.indexOf(w);if(i<0)return false;got.splice(i,1);return true}).length/need.length);
+ record(queue[0],s);$('out').innerHTML=`<div class="box"><b>Совпадение ${s}%</b><br>${queue[0]}</div><button class="btn" onclick="queue.shift();next()">Дальше</button>`}
+function speak(text,speed=.9){const s=window.speechSynthesis,msg=$('msg');
+ const fail=()=>{if(msg)msg.textContent='Звук не запустился. Открой страницу в Safari, не в окне внутри другого приложения.'};
+ if(!s)return fail();
+ if(s.speaking||s.pending)s.cancel();
+ const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=speed;
+ const v=s.getVoices().find(v=>v.lang=='en-US'&&v.localService)||s.getVoices().find(v=>v.lang.startsWith('en'));
+ if(v)u.voice=v;
+ let ok=false;u.onstart=()=>ok=true;u.onerror=fail;
+ window.current=u;s.resume();s.speak(u);
+ setTimeout(()=>{if(!ok&&!s.speaking)fail()},2500)}
+function stats(){const h=load(),avg=a=>Math.round(a.reduce((n,r)=>n+r.s,0)/a.length);
+ const rows=Object.keys(NAMES).map(m=>({m,a:h.filter(r=>r.m==m).slice(-30)}));
+ const weak=rows.filter(r=>r.a.length).sort((a,b)=>avg(a.a)-avg(b.a))[0];
+ const bad=Object.values(latest()).filter(r=>r.s<80).slice(-7);
+ view('<h1>Мой прогресс</h1>'+(h.length?`<div class="box">Ответов: <b>${h.length}</b>. Дней занятий: <b>${new Set(h.map(r=>new Date(r.t).toDateString())).size}</b></div>`+rows.map(r=>`<div class="box">${NAMES[r.m]}: <b>${r.a.length?avg(r.a)+'%':'ещё не было'}</b><progress max="100" value="${r.a.length?avg(r.a):0}"></progress></div>`).join('')+`<button class="btn" onclick="start('${weak.m}')">Тренировать слабое: ${NAMES[weak.m]}</button>`+(bad.length?'<div class="box"><b>Повторить</b>'+bad.map(r=>`<small>${r.id}</small>`).join('')+'</div>':''):'<p>Пройди первую тренировку, и здесь появится анализ.</p>')+'<small>Это твоя самооценка и точность на слух, а не уровень ИКАО.</small>')}
+home();
+</script></body></html>
