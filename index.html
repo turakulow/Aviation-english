@@ -4,25 +4,45 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Aviation English</title>
 <style>
-:root{--bg:#eef3f8;--card:#fff;--text:#10243a;--dim:#5a7088;--blue:#1565c0;--green:#1b7f4d;--red:#b3401f;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0a1929;--card:#132f4c;--text:#eaf3fc;--dim:#9db8d2;--blue:#3b8de0;--green:#43c58a;--red:#f08a65}}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font:17px/1.45 -apple-system,sans-serif;background:var(--bg);color:var(--text);padding:calc(16px + env(safe-area-inset-top)) 16px 100px;max-width:600px;margin:auto}
-h1{font-size:1.6rem;margin-bottom:12px}
-.box{display:block;width:100%;background:var(--card);border-radius:16px;padding:16px;margin:10px 0;border:0;color:inherit;font:inherit;text-align:left}
+:root{--bg:#eef2ff;--card:#fff;--text:#131a3a;--dim:#636b8f;--blue:#4b5cf0;--blue2:#7c4dff;--green:#0f9f6e;--red:#e0563b;--line:#131a3a14;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#090d1f;--card:#151b36;--text:#eef0ff;--dim:#9aa3cc;--line:#ffffff17}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:17px/1.5 ui-rounded,-apple-system,Roboto,sans-serif;background:radial-gradient(90% 45% at 100% 0,#7c4dff33,transparent),radial-gradient(80% 40% at 0 25%,#21c7d926,transparent),var(--bg);color:var(--text);min-height:100vh;max-width:680px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(130px + env(safe-area-inset-bottom));overflow-x:hidden}
+h1{font-size:1.8rem;letter-spacing:-.03em;margin-bottom:14px}h3{margin:20px 4px 6px}
+#app>*{animation:up .45s both cubic-bezier(.2,.8,.2,1)}#app>:nth-child(2){animation-delay:.05s}#app>:nth-child(3){animation-delay:.1s}#app>:nth-child(n+4){animation-delay:.15s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
 small{display:block;color:var(--dim)}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;margin:8px 0;font:600 1rem -apple-system,sans-serif;background:var(--blue);color:#fff}
-.g{background:var(--green)}.r{background:var(--red)}
+.box,.in>span{background:var(--card);border:1px solid var(--line);box-shadow:0 14px 30px -18px #1b237055}
+.box{display:block;width:100%;border-radius:22px;padding:18px;margin:12px 0;color:inherit;font:inherit;text-align:left;text-decoration:none;overflow-wrap:anywhere}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:18px;padding:13px 10px;margin:10px 0;font:700 1rem ui-rounded,-apple-system,sans-serif;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 5px 0 #2c328f,0 14px 22px -12px var(--blue);transition:transform .1s,box-shadow .1s}
+.btn.g{background:var(--green);box-shadow:0 5px 0 #0a6a49}.btn.r{background:var(--red);box-shadow:0 5px 0 #983320}
+button:active{transform:translateY(3px) scale(.99)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;gap:10px}
-.big{min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.35rem}
-input{width:100%;font:inherit;padding:14px;border-radius:12px;border:1px solid var(--dim);background:var(--card);color:var(--text)}
-progress{width:100%;accent-color:var(--blue)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;background:none;color:var(--text);font:600 1rem -apple-system,sans-serif;padding:18px}
-.flip{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;perspective:1000px;margin:10px 0}
-.in{display:grid;transition:transform .5s;transform-style:preserve-3d}.in>span{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:16px;padding:24px;min-height:260px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
-.in>span+span{transform:rotateY(180deg);border:2px solid var(--green)}.on .in{transform:rotateY(180deg)}
-a.box{text-decoration:none}summary{font-weight:600}
+.big{min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.35rem}
+.flip{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;perspective:1100px;margin:12px 0}
+.in{display:grid;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,1.3,.5,1)}
+.in>span{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:26px;min-height:270px;display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:600}
+.in>span+span{transform:rotateY(180deg);background:linear-gradient(150deg,#0f9f6e,#0b6f86);color:#fff}.on .in{transform:rotateY(180deg)}
+input{width:100%;font:inherit;padding:15px 18px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--text)}
+progress{width:100%;height:9px;margin:10px 0 2px;appearance:none;-webkit-appearance:none;border:0;border-radius:9px;overflow:hidden;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:linear-gradient(90deg,#21c7d9,var(--blue2));border-radius:9px}progress::-moz-progress-bar{background:var(--blue)}
+summary{font-weight:700}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:24px;color:#fff;background:linear-gradient(140deg,#2432a8,#6d3fe0);box-shadow:0 24px 40px -22px #4b2fd0}
+.hero p{max-width:65%}.hero b{font-size:1.5rem;line-height:1.2;display:block}
+.globe{position:absolute;right:-18px;top:18px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#a8f3ff,#2b8fe0 45%,#17206b);box-shadow:inset -14px -14px 30px #0008,0 0 40px #6fe6ff66}
+.globe i{position:absolute;inset:-12px;border:1px dashed #fff8;border-radius:50%;transform:rotateX(68deg) rotateZ(0);animation:orbit 9s linear infinite}
+.globe i:after{content:"✈️";position:absolute;top:-12px;left:45%;font-size:1.5rem;font-style:normal}
+@keyframes orbit{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .box{margin:0}.ico{font-size:2rem;filter:drop-shadow(0 6px 5px #0004);display:block}
+@media(max-width:619px){.grid .box:last-child:nth-child(odd){grid-column:span 2}}
+.chart{display:flex;align-items:flex-end;gap:8px;height:130px}.chart span{flex:1;text-align:center;font-size:.75rem;color:var(--dim)}.chart i{display:block;border-radius:8px;background:linear-gradient(#21c7d9,var(--blue2));animation:grow .7s both;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(0)}}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:5rem;pointer-events:none;animation:pop .8s both;z-index:9}
+@keyframes pop{0%{opacity:0;scale:.3}40%{opacity:1;scale:1.2}100%{opacity:0;scale:1}}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:650px;margin:auto;display:flex;border-radius:26px;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 16px 34px -14px #0007;z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--text);font:700 .85rem ui-rounded,-apple-system,sans-serif;padding:14px 4px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app"></div>
 <nav><button onclick="home()">🏠 Главная</button><button onclick="stats()">📊 Прогресс</button><button onclick="library()">📚 Библиотека</button></nav>
@@ -147,12 +167,19 @@ const HINT={gr:'Времена и конструкции, ошибки верн�
 const $=id=>document.getElementById(id);
 let memory=[],timer,queue=[],mode,total;
 function load(){try{return JSON.parse(localStorage.getItem('ae-history'))||memory}catch(e){return memory}}
-function record(id,score){memory=load().concat({m:mode,id,s:score,t:Date.now()}).slice(-3000);try{localStorage.setItem('ae-history',JSON.stringify(memory))}catch(e){}}
+function record(id,score){flash(score);memory=load().concat({m:mode,id,s:score,t:Date.now()}).slice(-3000);try{localStorage.setItem('ae-history',JSON.stringify(memory))}catch(e){}}
 function latest(){const o={};load().forEach(r=>o[r.m+r.id]=r);return o}
 function view(html){clearInterval(timer);stopRec();if(window.speechSynthesis)speechSynthesis.cancel();$('app').innerHTML=html;scrollTo(0,0)}
 const key=(m,x)=>m=='li'?x:m=='si'?x[0]:x.en;
 function done(m){const l=latest();return DATA[m].filter(x=>l[m+key(m,x)]?.s>=80).length}
-function home(){view('<h1>✈️ Aviation English</h1><button class="btn g" onclick="exam()">🎧 Режим экзамена</button>'+Object.keys(NAMES).map(m=>`<button class="box" onclick="start('${m}')"><b>${NAMES[m]}</b><small>${HINT[m]}</small><progress max="${DATA[m].length}" value="${done(m)}"></progress><small>Освоено ${done(m)} из ${DATA[m].length}</small></button>`).join(''))}
+const ICON={gr:'🧩',ph:'🎙️',vo:'📘',li:'🎧',si:'🚨'};
+const day=t=>new Date(t).toDateString();
+function week(){const h=load();return [6,5,4,3,2,1,0].map(i=>{const d=new Date();d.setDate(d.getDate()-i);return{n:h.filter(r=>day(r.t)==day(d)).length,l:d.toLocaleDateString('ru',{weekday:'short'})}})}
+function streak(){const days=new Set(load().map(r=>day(r.t))),d=new Date();if(!days.has(day(d)))d.setDate(d.getDate()-1);let n=0;while(days.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
+function badges(){const h=load(),good=h.filter(r=>r.s>=80).length;
+ return [['🛫','Первый вылет',h.length>0],['🔥','3 дня подряд',streak()>=3],['💯','100 точных ответов',good>=100],['🏅','500 ответов',h.length>=500]].map(([i,t,on])=>`<div class="box" style="opacity:${on?1:.4}"><span class="ico">${i}</span><b>${t}</b><small>${on?'Получено':'Ещё впереди'}</small></div>`).join('')}
+function home(){const today=week()[6].n;view(`<h1>Aviation English</h1><div class="hero"><div class="globe"><i></i></div><p><b>Говори уверенно в эфире</b>🔥 Дней подряд: ${streak()}<br>Сегодня ответов: ${today}</p><button class="btn g" onclick="exam()">Режим экзамена</button></div><h3>Тренировки</h3><div class="grid">`+Object.keys(NAMES).map(m=>`<button class="box" onclick="start('${m}')"><span class="ico">${ICON[m]}</span><b>${NAMES[m]}</b><progress max="${DATA[m].length}" value="${done(m)}"></progress><small>${done(m)} из ${DATA[m].length}</small></button>`).join('')+'</div>')}
+function flash(s){if(!document.createElement)return;const e=document.createElement('div');e.className='toast';e.textContent=s>=80?'✨':s>=50?'👍':'💪';document.body.appendChild(e);setTimeout(()=>e.remove(),800)}
 function start(m){mode=m;const l=latest();
  queue=DATA[m].map(x=>[l[m+key(m,x)]?.s??50,Math.random(),x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,10).map(a=>a[2]);
  total=queue.length;all=queue;pos=0;next()}
@@ -286,6 +313,6 @@ function stats(){const h=load(),avg=a=>Math.round(a.reduce((n,r)=>n+r.s,0)/a.len
  const rows=Object.keys(NAMES).map(m=>({m,a:h.filter(r=>r.m==m).slice(-30)}));
  const weak=rows.filter(r=>r.a.length).sort((a,b)=>avg(a.a)-avg(b.a))[0];
  const bad=Object.values(latest()).filter(r=>r.s<80).slice(-7);
- view('<h1>Мой прогресс</h1>'+(h.length?`<div class="box">Ответов: <b>${h.length}</b>. Дней занятий: <b>${new Set(h.map(r=>new Date(r.t).toDateString())).size}</b></div>`+rows.map(r=>`<div class="box">${NAMES[r.m]}: <b>${r.a.length?avg(r.a)+'%':'ещё не было'}</b><progress max="100" value="${r.a.length?avg(r.a):0}"></progress></div>`).join('')+(weak?`<button class="btn" onclick="start('${weak.m}')">Тренировать слабое: ${NAMES[weak.m]}</button>`:'')+(bad.length?'<div class="box"><b>Повторить</b>'+bad.map(r=>`<small>${r.id}</small>`).join('')+'</div>':''):'<p>Пройди первую тренировку, и здесь появится анализ.</p>')+'<small>Это твоя самооценка и точность на слух, а не уровень ИКАО.</small>')}
+ view('<h1>Мой прогресс</h1><div class="box"><b>Ответы за 7 дней</b><div class="chart">'+week().map((d,i,w)=>`<span><i style="height:${Math.max(4,90*d.n/Math.max(1,...w.map(x=>x.n)))}px"></i>${d.l}</span>`).join('')+'</div></div><div class="grid">'+badges()+'</div>'+(h.length?`<div class="box">Ответов: <b>${h.length}</b>. Дней занятий: <b>${new Set(h.map(r=>new Date(r.t).toDateString())).size}</b></div>`+rows.map(r=>`<div class="box">${NAMES[r.m]}: <b>${r.a.length?avg(r.a)+'%':'ещё не было'}</b><progress max="100" value="${r.a.length?avg(r.a):0}"></progress></div>`).join('')+(weak?`<button class="btn" onclick="start('${weak.m}')">Тренировать слабое: ${NAMES[weak.m]}</button>`:'')+(bad.length?'<div class="box"><b>Повторить</b>'+bad.map(r=>`<small>${r.id}</small>`).join('')+'</div>':''):'<p>Пройди первую тренировку, и здесь появится анализ.</p>')+'<small>Это твоя самооценка и точность на слух, а не уровень ИКАО.</small>')}
 home();
 </script></body></html>
