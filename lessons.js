@@ -102,6 +102,326 @@ unless (если не), provided that (при условии что), in case (�
 ?If there were a doctor on board, I (ask) for help.|would ask
 ?If he had checked, he (notice) the leak.|would have noticed
 ?We will divert unless the fog (lift).|lifts
+=Глагол to be|Грамматика
+В настоящем am, is, are; в прошедшем was, were. Вопрос: глагол вперёд.
+## Примеры
+>I am ready.|Я готов.
+>The runway is wet.|Полоса мокрая.
+>Were you in cloud?|Вы были в облаках?
+## Проверь себя
+?The brakes (be) hot.|are
+=There is и there are|Грамматика
+Сообщаем, что где-то что-то есть. Число определяет первое существительное.
+## Примеры
+>There is a truck on the runway.|На полосе грузовик.
+>There are birds near the threshold.|У порога птицы.
+>There was no damage.|Повреждений не было.
+## Проверь себя
+?There (be) two persons on board.|are
+=Местоимения|Грамматика
+I, we, they перед глаголом; me, us, them после глагола и предлога; my, our, their перед существительным.
+## Примеры
+>Give us priority.|Дайте нам приоритет.
+>Our engine is running rough.|Наш двигатель трясёт.
+>Follow them.|Следуйте за ними.
+## Проверь себя
+?Can you help (we)?|us
+=Множественное число|Грамматика
+Обычно +s, +es. Особые: man–men, person–people, aircraft без изменения.
+## Примеры
+>Three aircraft are holding.|Три самолёта в зоне ожидания.
+>Two passengers are injured.|Два пассажира травмированы.
+>The crew are safe.|Экипаж в безопасности.
+## Проверь себя
+?Two (aircraft) are ahead.|aircraft
+=Указательные this, that, these, those|Грамматика
+This, these рядом; that, those дальше или о сказанном раньше.
+## Примеры
+>This gauge is faulty.|Этот прибор неисправен.
+>Those clouds are building up.|Те облака растут.
+>That was a close call.|Это было на волоске.
+## Проверь себя
+?(Это) lights are on.|These
+=Some, any, no|Грамматика
+Some в утверждениях и просьбах, any в вопросах и отрицаниях. No не требует not.
+## Примеры
+>We have some ice.|У нас немного льда.
+>Is there any damage?|Есть повреждения?
+>We have no radio contact.|Связи нет.
+## Проверь себя
+?We do not have (some/any) injuries.|any
+=Much, many, a few, a little|Грамматика
+Many и a few со считаемыми; much и a little с неисчисляемыми.
+## Примеры
+>We have a little fuel left.|Осталось немного топлива.
+>There are a few birds.|Есть несколько птиц.
+>There is not much time.|Времени мало.
+## Проверь себя
+?How (much/many) passengers?|many
+=Числительные и порядок|Грамматика
+Порядковые: first, second, third, далее +th. В эфире цифры по одной.
+## Примеры
+>This is our second approach.|Это наш второй заход.
+>Turn at the first intersection.|Поверните на первом пересечении.
+>Wind at the third checkpoint was strong.|На третьем пункте ветер был сильным.
+## Проверь себя
+?The (three) attempt failed.|third
+=Сравнительная степень|Грамматика
+Короткие: +er than. Длинные: more ... than. Особые: good–better, bad–worse, far–further.
+## Примеры
+>The weather is worse than forecast.|Погода хуже прогноза.
+>This route is shorter.|Этот маршрут короче.
+>Diverting is more sensible.|Уход на запасной разумнее.
+## Проверь себя
+?Visibility is (bad) than before.|worse
+=Превосходная степень|Грамматика
+the +est или the most.
+## Примеры
+>The nearest aerodrome is Alpha.|Ближайший аэродром Alpha.
+>This is the safest option.|Это самый безопасный вариант.
+>It was the most difficult landing.|Это была самая трудная посадка.
+## Проверь себя
+?It is the (short) runway here.|shortest
+=As ... as, too, enough|Грамматика
+as ... as: так же как; too: слишком; enough после прилагательного, перед существительным.
+## Примеры
+>The wind is too strong.|Ветер слишком сильный.
+>We have enough fuel.|Топлива достаточно.
+>It is not as bad as before.|Уже не так плохо.
+## Проверь себя
+?The strip is not (enough long / long enough).|long enough
+=Наречия образа действия|Грамматика
+Обычно прилагательное +ly. Fast, hard, late без -ly в этом значении.
+## Примеры
+>Taxi slowly.|Рулите медленно.
+>We landed hard.|Мы жёстко сели.
+>The engine stopped suddenly.|Двигатель внезапно остановился.
+## Проверь себя
+?Please speak (slow).|slowly
+=Наречия частоты|Грамматика
+Перед смысловым глаголом, после to be.
+## Примеры
+>I always check the oil.|Я всегда проверяю масло.
+>It is often foggy here.|Здесь часто туман.
+>We have never diverted.|Мы ни разу не уходили на запасной.
+## Проверь себя
+?I (check usually / usually check) the fuel.|usually check
+=Порядок слов|Грамматика
+Подлежащее, сказуемое, дополнение, место, время.
+## Примеры
+>We saw smoke in the cabin after take-off.|Мы увидели дым в кабине после взлёта.
+>The crew informed the tower at once.|Экипаж сразу сообщил на вышку.
+>I left the headset in the hangar yesterday.|Вчера я оставил гарнитуру в ангаре.
+## Проверь себя
+?Переставь: landed / we / at noon|We landed at noon.
+=Вопросы yes/no|Грамматика
+Вспомогательный или модальный глагол впереди.
+## Примеры
+>Do you require assistance?|Нужна помощь?
+>Can you see the runway?|Видите полосу?
+>Have you vacated?|Освободили полосу?
+## Проверь себя
+?Спроси: You are ready.|Are you ready?
+=Специальные вопросы|Грамматика
+Вопросительное слово + вспомогательный + подлежащее + глагол.
+## Примеры
+>What are your intentions?|Ваши намерения?
+>Where did the bird hit?|Куда ударила птица?
+>How long can you hold?|Сколько можете ждать?
+## Проверь себя
+?How many persons (you have) on board?|do you have
+=Вопросы к подлежащему|Грамматика
+Who и what о подлежащем: без do.
+## Примеры
+>Who called the fire brigade?|Кто вызвал пожарных?
+>What caused the delay?|Что вызвало задержку?
+>What happened?|Что случилось?
+## Проверь себя
+?Who (did report / reported) it?|reported
+=Косвенные вопросы|Грамматика
+После вежливого начала порядок прямой.
+## Примеры
+>Could you tell me where the fuel truck is?|Подскажите, где топливозаправщик?
+>Do you know what the wind is?|Знаете, какой ветер?
+>I wonder if the runway is open.|Интересно, открыта ли полоса.
+## Проверь себя
+?Tell me where (is the apron / the apron is).|the apron is
+=Повелительное наклонение|Грамматика
+Глагол без подлежащего; запрет: do not.
+## Примеры
+>Hold position.|Стойте на месте.
+>Do not cross the runway.|Не пересекайте полосу.
+>Report ready.|Доложите готовность.
+## Проверь себя
+?Запрети: start the engine|Do not start the engine.
+=Let и let us|Грамматика
+Let me: позвольте мне; let us: давайте.
+## Примеры
+>Let me check.|Дайте проверить.
+>Let us wait for the weather.|Давайте подождём погоду.
+>Let the engine cool.|Дайте двигателю остыть.
+## Проверь себя
+?Let me (to see / see).|see
+=Предлоги времени|Грамматика
+at о часе, on о дне, in о месяце, годе, части суток.
+## Примеры
+>We depart at seven.|Вылетаем в семь.
+>The check is on Monday.|Проверка в понедельник.
+>It often snows in January.|В январе часто снег.
+## Проверь себя
+?We landed (in/at) night.|at
+=Предлоги движения|Грамматика
+to к цели, into внутрь, over над, through сквозь, towards в сторону.
+## Примеры
+>We flew through heavy rain.|Мы летели сквозь сильный дождь.
+>We are heading towards the mountains.|Идём в сторону гор.
+>The bird went into the engine.|Птица попала в двигатель.
+## Проверь себя
+?We passed (over/into) the river.|over
+=By, until, during, while|Грамматика
+by: не позже; until: вплоть до; during + существительное; while + предложение.
+## Примеры
+>We must land by sunset.|Надо сесть до заката.
+>Hold until further notice.|Ждите до дальнейших указаний.
+>It failed during taxi.|Отказало на рулении.
+## Проверь себя
+?(During/While) we were climbing, it failed.|While
+=Союзы and, but, or, so|Грамматика
+Соединяют равные части: добавление, контраст, выбор, следствие.
+## Примеры
+>The wind was strong, so we went around.|Ветер был сильный, и мы ушли на второй круг.
+>We saw the field but not the windsock.|Видели площадку, но не ветроуказатель.
+>Land now or divert.|Садись сейчас или уходи.
+## Проверь себя
+?It was icy, (but/so) we turned back.|so
+=Because, although, despite|Грамматика
+because: причина; although + предложение; despite + существительное.
+## Примеры
+>We diverted because of fog.|Ушли из-за тумана.
+>Although it was windy, we landed.|Хотя было ветрено, сели.
+>Despite the delay, everyone was calm.|Несмотря на задержку, все были спокойны.
+## Проверь себя
+?(Although/Despite) the rain, we departed.|Despite
+=To и so that: цель|Грамматика
+to + глагол; so that + предложение.
+## Примеры
+>We climbed to avoid terrain.|Набрали высоту, чтобы обойти рельеф.
+>I spoke slowly so that he could understand.|Говорил медленно, чтобы он понял.
+>We stopped to inspect the tyre.|Остановились осмотреть шину.
+## Проверь себя
+?We returned (for/to) check the door.|to
+=Инфинитив после глаголов|Грамматика
+want, need, decide, plan, hope, manage + to.
+## Примеры
+>We decided to return.|Решили вернуться.
+>We need to refuel.|Нам нужно заправиться.
+>We managed to stop.|Нам удалось остановиться.
+## Проверь себя
+?We plan (divert).|to divert
+=Герундий после глаголов|Грамматика
+avoid, suggest, finish, keep, consider + -ing; после предлога тоже -ing.
+## Примеры
+>Avoid flying into icing.|Избегай полётов в обледенение.
+>We are considering diverting.|Рассматриваем уход на запасной.
+>Check before starting.|Проверь перед запуском.
+## Проверь себя
+?Keep (monitor) the pressure.|monitoring
+=Stop, remember, try: разница|Грамматика
+stop doing: прекратить; stop to do: остановиться чтобы. remember doing: помню, что сделал; remember to do: не забыть.
+## Примеры
+>Stop transmitting.|Прекратите передачу.
+>Remember to remove the chocks.|Не забудь убрать колодки.
+>I remember checking it.|Помню, что проверял.
+## Проверь себя
+?We stopped (let) traffic pass.|to let
+=Can, could, be able to|Грамматика
+can: умение и возможность; could: прошлое и вежливость; be able to: остальные времена.
+## Примеры
+>I can see the lights.|Вижу огни.
+>Could you repeat?|Повторите, пожалуйста?
+>We will not be able to land.|Мы не сможем сесть.
+## Проверь себя
+?We were not (able/can) to restart.|able
+=Must, have to, need not|Грамматика
+must, have to: обязанность; need not: не обязательно; must not: запрещено.
+## Примеры
+>You must report it.|Вы обязаны доложить.
+>We had to divert.|Пришлось уйти на запасной.
+>You need not hurry.|Спешить не нужно.
+## Проверь себя
+?You (must not / need not) enter without clearance.|must not
+=Should, had better|Грамматика
+Совет; had better: совет с предупреждением.
+## Примеры
+>You should check the fuel.|Проверьте топливо.
+>We had better wait.|Лучше подождать.
+>We should have turned back.|Надо было вернуться.
+## Проверь себя
+?You had better (to stay / stay).|stay
+=Used to и be used to|Грамматика
+used to do: раньше было; be used to doing: привык.
+## Примеры
+>I used to fly gliders.|Раньше я летал на планерах.
+>I am used to flying in wind.|Я привык летать в ветер.
+>There used to be a mast here.|Здесь раньше была мачта.
+## Проверь себя
+?I am used to (land) on grass.|landing
+=Фразовые глаголы|Грамматика
+Глагол + частица меняет смысл.
+## Примеры
+>We took off on time.|Взлетели вовремя.
+>The engine cut out.|Двигатель заглох.
+>Please look out for traffic.|Следите за бортами.
+## Проверь себя
+?We had to put (выкл) the fire: put ...|out
+=Относительные which, who, that, where|Грамматика
+who о людях, which о предметах, where о месте.
+## Примеры
+>The valve which failed was new.|Отказавший клапан был новым.
+>The pilot who called is safe.|Звонивший пилот цел.
+>This is the strip where we landed.|Это площадка, где мы сели.
+## Проверь себя
+?The man (who/which) helped us|who
+=Wish и if only|Грамматика
+Жалеем о настоящем: Past; о прошлом: Past Perfect.
+## Примеры
+>I wish the weather were better.|Жаль, что погода не лучше.
+>I wish we had left earlier.|Жаль, что не вылетели раньше.
+>If only we had more fuel.|Будь у нас больше топлива.
+## Проверь себя
+?I wish I (know) the reason.|knew
+=Present Perfect Continuous|Грамматика
+have been + -ing: действие началось раньше и длится.
+## Примеры
+>We have been circling for ten minutes.|Кружим уже десять минут.
+>It has been snowing all morning.|Снег идёт всё утро.
+>How long have you been flying?|Сколько вы летаете?
+## Проверь себя
+?We (wait) since noon.|have been waiting
+=Future Continuous и Future Perfect|Грамматика
+will be doing: будет в процессе; will have done: завершится к моменту.
+## Примеры
+>We will be descending at ten.|В десять будем снижаться.
+>We will have landed by noon.|К полудню уже сядем.
+>The crew will be waiting.|Экипаж будет ждать.
+## Проверь себя
+?By six we (finish) the check.|will have finished
+=So и such|Грамматика
+so + прилагательное; such + (a) + существительное.
+## Примеры
+>The cloud was so low.|Облачность была такой низкой.
+>It was such a strong gust.|Это был такой сильный порыв.
+>We had such bad weather.|У нас была такая плохая погода.
+## Проверь себя
+?The noise was (so/such) loud.|so
+=Разделительные вопросы|Грамматика
+Утверждение + короткий вопрос с обратным знаком.
+## Примеры
+>You are ready, aren't you?|Вы готовы, не так ли?
+>We haven't got much fuel, have we?|Топлива ведь немного?
+>The engine stopped, didn't it?|Двигатель ведь остановился?
+## Проверь себя
+?You can see the field, (вопрос)?|can't you
 =Радиообмен: запуск, руление, вылет|Радио и нештатные ситуации
 ## Порядок вызова
 Кого вызываешь, кто ты, что хочешь. После первого ответа позывной можно сокращать только тогда, когда это сделал диспетчер.
