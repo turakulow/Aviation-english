@@ -45,6 +45,15 @@ nav button{flex:1;border:0;background:none;color:var(--text);font:700 .85rem ui-
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .globe.three{background:none;box-shadow:none;width:170px;height:170px;right:-14px;top:6px}
 .hero .btn{position:relative}
+.hero{padding:0 16px 8px;background:#03060f url(hero.jpg) top center/100% auto no-repeat}
+.hero .info{aspect-ratio:8/5;padding-top:16px;text-shadow:0 1px 8px #000,0 0 3px #000}
+.hero .info p{max-width:none;font-size:.85rem;margin-top:6px}.hero .info b{font-size:1.3rem;max-width:56%}
+.pic{position:absolute;left:0;top:0;width:100%;aspect-ratio:8/5;pointer-events:none}
+.prop{position:absolute;left:57.9%;top:58.4%;width:13%;aspect-ratio:1;transform:translate(-50%,-50%) scaleX(.68) rotate(-8deg)}
+.prop i{display:block;width:100%;height:100%;border-radius:50%;filter:blur(.6px);animation:spin .5s linear infinite;
+background:repeating-conic-gradient(#dfe8f500 0 70deg,#e8f0ff99 108deg,#dfe8f500 120deg);
+-webkit-mask:radial-gradient(closest-side,#000 25%,#000c 80%,#0000);mask:radial-gradient(closest-side,#000 25%,#000c 80%,#0000)}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style></head><body>
 <div id="app"></div>
 <nav><button onclick="home()">🏠 Главная</button><button onclick="stats()">📊 Прогресс</button><button onclick="library()">📚 Библиотека</button></nav>
@@ -180,30 +189,7 @@ function week(){const h=load();return [6,5,4,3,2,1,0].map(i=>{const d=new Date()
 function streak(){const days=new Set(load().map(r=>day(r.t))),d=new Date();if(!days.has(day(d)))d.setDate(d.getDate()-1);let n=0;while(days.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
 function badges(){const h=load(),good=h.filter(r=>r.s>=80).length;
  return [['🛫','Первый вылет',h.length>0],['🔥','3 дня подряд',streak()>=3],['💯','100 точных ответов',good>=100],['🏅','500 ответов',h.length>=500]].map(([i,t,on])=>`<div class="box" style="opacity:${on?1:.4}"><span class="ico">${i}</span><b>${t}</b><small>${on?'Получено':'Ещё впереди'}</small></div>`).join('')}
-function home(){const today=week()[6].n;view(`<h1>Aviation English</h1><div class="hero"><div class="globe"><i></i></div><p><b>Говори уверенно в эфире</b>🔥 Дней подряд: ${streak()}<br>Сегодня ответов: ${today}</p><button class="btn g" onclick="exam()">Режим экзамена</button></div><h3>Тренировки</h3><div class="grid">`+Object.keys(NAMES).map(m=>`<button class="box" onclick="start('${m}')"><span class="ico">${ICON[m]}</span><b>${NAMES[m]}</b><progress max="${DATA[m].length}" value="${done(m)}"></progress><small>${done(m)} из ${DATA[m].length}</small></button>`).join('')+'</div>');try{globe3d()}catch(e){}}
-const THREE_URL='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-let g3;
-function globe3d(){const box=document.querySelector&&document.querySelector('.globe');if(!box||!window.THREE)return;
- if(!g3){const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,20);cam.position.z=4.6;
-  const r=new T.WebGLRenderer({alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(170,170);
-  const mesh=(geo,color,o={})=>new T.Mesh(geo,new T.MeshPhongMaterial(Object.assign({color,shininess:60},o)));
-  const earth=new T.Group();earth.add(mesh(new T.SphereGeometry(1,48,48),0x2374d9),mesh(new T.SphereGeometry(1.012,24,16),0x9ff0ff,{wireframe:true,transparent:true,opacity:.28}));
-  for(let i=0;i<90;i++){const land=mesh(new T.SphereGeometry(.07+Math.random()*.1,7,5),0x35c48d,{flatShading:true}),c=i%5,lat=[.7,-.3,.2,-.8,.5][c]+(Math.random()-.5)*.6,lon=c*1.26+(Math.random()-.5)*.7;
-   land.position.setFromSphericalCoords(.95,Math.PI/2-lat,lon);earth.add(land)}
-  const plane=new T.Group(),part=(geo,x,y,z,col)=>{const m=mesh(geo,col||0xffffff);m.position.set(x,y,z);plane.add(m);return m};
-  part(new T.CylinderGeometry(.06,.04,.5,12),0,0,0).rotation.x=Math.PI/2;
-  part(new T.BoxGeometry(.66,.02,.13),0,.07,.05,0xffc53d);part(new T.BoxGeometry(.5,.02,.11),0,-.05,.05,0xffc53d);
-  part(new T.BoxGeometry(.24,.015,.08),0,0,-.23);part(new T.BoxGeometry(.015,.14,.09),0,.07,-.23,0xe0563b);
-  const prop=part(new T.BoxGeometry(.26,.025,.01),0,0,.27,0x222a44);
-  plane.position.x=1.38;plane.rotation.x=Math.PI/2;const orbit=new T.Group(),tilt=new T.Group();orbit.add(plane);tilt.add(orbit);tilt.rotation.set(.45,0,.3);
-  const sun=new T.DirectionalLight(0xffffff,1);sun.position.set(-2,2,3);scene.add(earth,tilt,sun,new T.AmbientLight(0x6677aa,.9));
-  const el=r.domElement;el.style.cssText='position:absolute;inset:0;touch-action:none;cursor:grab';let last;
-  el.onpointerdown=e=>{last=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)};el.onpointerup=el.onpointercancel=()=>last=null;
-  el.onpointermove=e=>{if(!last)return;earth.rotation.y+=(e.clientX-last[0])*.015;tilt.rotation.x+=(e.clientY-last[1])*.008;last=[e.clientX,e.clientY]};
-  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  g3={el,draw(){if(el.isConnected){if(!still){earth.rotation.y+=.004;orbit.rotation.y+=.012;prop.rotation.z+=.5}r.render(scene,cam)}requestAnimationFrame(g3.draw)}};g3.draw()}
- box.className='globe three';box.innerHTML='';box.appendChild(g3.el)}
-if(document.createElement&&document.head){const sc=document.createElement('script');sc.src=THREE_URL;sc.crossOrigin='anonymous';sc.onload=()=>{try{globe3d()}catch(e){}};document.head.appendChild(sc)}
+function home(){const today=week()[6].n;view(`<h1>Aviation English</h1><div class="hero"><div class="pic" aria-hidden="true"><span class="prop"><i></i></span></div><div class="info"><p><b>Говори уверенно в эфире</b>🔥 Дней подряд: ${streak()}<br>Сегодня ответов: ${today}</p></div><button class="btn g" onclick="exam()">Режим экзамена</button></div><h3>Тренировки</h3><div class="grid">`+Object.keys(NAMES).map(m=>`<button class="box" onclick="start('${m}')"><span class="ico">${ICON[m]}</span><b>${NAMES[m]}</b><progress max="${DATA[m].length}" value="${done(m)}"></progress><small>${done(m)} из ${DATA[m].length}</small></button>`).join('')+'</div>')}
 function flash(s){if(!document.createElement)return;const e=document.createElement('div');e.className='toast';e.textContent=s>=80?'✨':s>=50?'👍':'💪';document.body.appendChild(e);setTimeout(()=>e.remove(),800)}
 function start(m){mode=m;const l=latest();
  queue=DATA[m].map(x=>[l[m+key(m,x)]?.s??50,Math.random(),x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,10).map(a=>a[2]);
