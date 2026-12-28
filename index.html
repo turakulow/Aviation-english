@@ -64,9 +64,10 @@ details.sub,details.les{margin:10px 0 0;padding-left:10px;border-left:2px solid 
 nav{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}nav button{border-radius:22px;transition:background .2s,transform .2s}
 nav button.sel{background:#4b5cf055}nav.held{transform:scale(1.03)}nav.held .sel{background:#4b5cf0;transform:scale(1.06)}
 .hero{overflow:visible}.buddy{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+nav button{font-size:.72rem!important;white-space:nowrap}.pick{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));z-index:20;border:0;border-radius:22px;padding:14px 22px;background:#0f9f6e;color:#fff;font:700 1rem sans-serif;box-shadow:0 8px 24px #0008}.pick[hidden]{display:none}
 </style></head><body>
 <div id="app"></div>
-<nav><button onclick="home()">🏠 Главная</button><button onclick="stats()">📊 Прогресс</button><button onclick="openLib()">📚 Библиотека</button></nav>
+<nav><button onclick="home()">🏠 Главная</button><button onclick="stats()">📊 Прогресс</button><button onclick="openLib()">📚 Библиотека</button><button onclick="mine()">🎒 Моё</button></nav>
 <script src="library.js"></script>
 <script src="lessons.js"></script>
 <script>
@@ -419,7 +420,7 @@ const goBack=()=>{const b=document.querySelector('#app .back')||[...document.que
 document.addEventListener('touchstart',e=>{x=null;if(e.touches.length>1||e.target.closest('input,audio,nav'))return;x=e.touches[0].clientX;y=e.touches[0].clientY;at=Date.now()},{passive:true});
 document.addEventListener('touchend',e=>{if(x==null)return;const t=e.changedTouches[0],dx=t.clientX-x,dy=Math.abs(t.clientY-y);if(dx>80&&dy<dx*.5&&Date.now()-at<700)goBack()},{passive:true});
 // удержание нижнего меню: веди палец между разделами
-const bar=document.querySelector('nav'),tabs=[...bar.querySelectorAll('button')],open=[home,stats,openLib];let timer,held=false,cur=0,skip=false;
+const bar=document.querySelector('nav'),tabs=[...bar.querySelectorAll('button')],open=[home,stats,openLib,()=>mine()];let timer,held=false,cur=0,skip=false;
 const mark=i=>{cur=i;tabs.forEach((t,k)=>t.classList.toggle('sel',k==i))};
 const under=e=>tabs.findIndex(t=>{const r=t.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<r.right});
 const show=i=>{if(i<0||i==cur)return;mark(i);open[i]();if(navigator.vibrate)navigator.vibrate(10)};
@@ -429,4 +430,4 @@ const end=e=>{clearTimeout(timer);if(!held&&e.type=='pointerup'){const i=under(e
 bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
 bar.addEventListener('click',e=>{if(e.detail){e.stopPropagation();e.preventDefault()}},true);
 bar.addEventListener('contextmenu',e=>e.preventDefault());mark(0)})();
-</script></body></html>
+</script><script src="study.js"></script></body></html>
